@@ -1,18 +1,18 @@
 # Unwalked • od pustego katalogu po aktualizowalne APK
 
-Instrukcja dla osoby prowadzącej projekt. Podstawą repozytorium jest zawartość katalogu `projekt/` z paczki. Materiały organizacyjne spoza niego zostają u właściciela. Wykonuj zadania z PLAN.md według REALIZACJA.md. STATUS.md służy do wznowienia pracy. Ten dokument przejrzyj przy starcie, zmianie narzędzi i wydaniu.
+[Stan wersji](STATUS.md) · [Plan testów](PLAN.md) · [Założenia techniczne](REALIZACJA.md)
 
 ## 1. Budżet 0 zł
 
 - Docelowo prywatne użycie na Androidzie i opcjonalnie darmowy APK do portfolio. Bez płatnych usług, własnego hostingu, baz w chmurze, płatnej telemetrii, konta sklepowego, kart płatniczych, wersji próbnych ani automatycznego naliczania kosztów.
 - Wszystkie kontrole, generowanie kodu, podpisywanie i budowanie są lokalne. Projekt można tworzyć w bezpłatnym edytorze z darmowym SDK. Zakładamy posiadany komputer, telefon i łącze.
-- Wariant lokalny jest kompletny. Publiczne repozytorium i darmowe GitHub Releases są opcjonalne. Bez Actions w starterze. Jeżeli później włączysz CI, sprawdź warunki konta, standardowy bezpłatny runner dla publicznych projektów i brak płatnego magazynowania. Nie używaj większych maszyn, płatnego LFS ani płatnego hostingu. Kontrole może wykonywać `bash tool/check.sh` także przed PR.
-- Do biblioteki lub zbioru danych zapisz: nazwa, wersja, oryginalny adres, licencja, wymagane noty, opłaty i data przeglądu. Sprawdzaj też zależności pośrednie. Niejasne prawo do użycia oznacza odłożenie danego materiału, inne prace wykonuj dalej. Przed rozpowszechnianiem sprawdź także nazwę roboczą i ikonę. Wbudowaną ikonę Fluttera zastąp własną.
+- Wariant lokalny jest kompletny. Publiczne repozytorium i darmowe GitHub Releases są opcjonalne. Projekt nie wymaga GitHub Actions. Jeżeli później włączysz CI, sprawdź warunki konta, standardowy bezpłatny runner dla publicznych projektów i brak płatnego magazynowania. Nie używaj większych maszyn, płatnego LFS ani płatnego hostingu. Kontrole może wykonywać `bash tool/check.sh` także przed PR.
+- Do biblioteki lub zbioru danych zapisz: nazwa, wersja, oryginalny adres, licencja, wymagane noty, opłaty i data przeglądu. Sprawdzaj też zależności pośrednie. Niejasne prawo do użycia oznacza odłożenie danego materiału, inne prace wykonuj dalej. Przed rozpowszechnianiem sprawdź także nazwę roboczą i ikonę. Ikona aplikacji znajduje się w `android/app/src/main/res/drawable/app_icon.xml`.
 - Nie podawaj publicznie kluczy, tokenów, haseł ani prywatnych danych. Używaj syntetycznych próbek do zrzutów i testów. W aplikacji zapewnij dostęp do wymaganych licencji przez showLicensePage oraz osobne noty o źródłach danych.
 
 ## 2. Środowisko, które zostało sprawdzone
 
-Poniższe polecenia są dla powłoki Bash w Linuksie lub WSL z SDK zainstalowanym w tym samym systemie. Flutter 3.50.1, Dart 3.14.0 dostarczany z Flutterem, pełne JDK 21, Android SDK 36, Build Tools 36.0.0, NDK 28.2.13676358 i platform-tools. Starter ma minimalny Android API 24. Wersje Gradle i AGP bierz z plików projektu. Nie instaluj dodatkowego globalnego Gradle.
+Poniższe polecenia są dla powłoki Bash w Linuksie lub WSL z SDK zainstalowanym w tym samym systemie. Flutter 3.50.3, Dart 3.14.3 dostarczany z Flutterem, pełne JDK 21, Android SDK 36, Build Tools 36.0.0, NDK 28.2.13676358 i platform-tools. Minimalna wersja Androida to API 24. Wersje Gradle i AGP bierz z plików projektu. Nie instaluj dodatkowego globalnego Gradle.
 
 1. Zainstaluj Git, darmowy Flutter SDK i Android Studio lub Android Command-line Tools. Oficjalne instrukcje na końcu. W SDK Manager doinstaluj wymienione platformy i narzędzia. Konfiguracja SDK i akceptacja licencji przez właściciela są jednorazowe.
 2. Ustaw `JAVA_HOME` na katalog z `bin/javac`, `ANDROID_HOME` na rzeczywisty SDK, a katalog bin Fluttera dodaj do PATH. Przykład dla zainstalowanych narzędzi, po dostosowaniu lokalizacji:
@@ -46,7 +46,7 @@ export XDG_CACHE_HOME="$CACHE_BASE/cache"
 
 ## 3. Pierwsze uruchomienie
 
-Pracuj w folderze z `pubspec.yaml`. Starter ma wygenerowany szkielet Androida, nazwy aplikacji, PL/EN, motyw systemowy, plik blokady wersji, jeden przykład i testy. Jego identyfikator to `pl.piotrsmola.unwalked`. Po pierwszym wydaniu nie zmieniaj identyfikatora.
+Pracuj w folderze z `pubspec.yaml`. Identyfikator aplikacji to `pl.piotrsmola.unwalked`. Po pierwszym wydaniu nie zmieniaj identyfikatora.
 
 ```bash
 bash tool/check.sh
@@ -57,47 +57,22 @@ flutter build apk --release --no-pub
 
 Bez podłączonego urządzenia pomiń `flutter run`. Pierwsze pobranie zależności i budowa wymagają internetu. Gdy cache jest już pełny, można użyć `flutter pub get --offline --enforce-lockfile`. Podgląd bez zmiennych podpisu używa lokalnego klucza debug. Nie rozpowszechniaj go jako aktualizowalnej bety. Wynik leży w `build/app/outputs/flutter-apk/app-release.apk`.
 
-**Gdy brakuje szkieletu** — odtwórz podstawę w nowym pustym katalogu. Nigdy nie uruchamiaj create z nadpisaniem w działającym projekcie.
-
-```bash
-flutter create --empty --org pl.piotrsmola --project-name unwalked --platforms=android unwalked
-```
-
-Sam szablon SDK nie zawiera dodatkowych plików z paczki. Przy dostępie do ZIP-a wystarczy skopiować zawartość `projekt/` wraz z plikami ukrytymi. Gradle wrapper i pliki lokalne odtwarza Flutter. Zależności i kod generowany mają powstawać ze źródeł.
-
-## 4. Budowa kodu w małych krokach
+## 4. Struktura projektu
 
 | Miejsce | Zawartość |
 |---|---|
-| lib/main.dart, lib/app/ | Uruchomienie, MaterialApp, motyw, lokalizacja, nawigacja |
-| lib/core/ | Baza, wersje, zegar, błędy, integracje wspólne |
-| lib/features/<funkcja>/domain | Niezależne reguły i niezmienne modele w Darcie |
-| data | Repozytorium, mapowanie bazy, źródła zewnętrzne |
-| application | Operacje łączące kilka źródeł, providery |
-| ui | Ekrany i widżety, bez SQL i operacji sieciowych w build |
-| lib/l10n/ | app_pl.arb, app_en.arb i generowane Strings |
-| test/ | Testy jednostkowe, widżetowe, migracji i małe sztuczne fixtures |
-| android/app/src/main/ | Manifest i konieczne integracje Kotlin |
-| docs/ | Plan, aktualny stan, instrukcje, źródła, zrzuty, notatki wydania |
+| `lib/main.dart`, `lib/app.dart` | Uruchomienie, baza SQLite, Riverpod, motyw, lokalizacja i katalog map |
+| `lib/domain/` | Geometria, walidacja grafu, planowanie pętli i dopasowanie pomiarów |
+| `lib/core/` | Drift, historia, kopie i kanały platformowe |
+| `lib/ui/` | Ekrany, planowanie, ustawienia, motywy i rysowanie mapy |
+| `lib/l10n/` | Teksty PL i EN, generowane klasy Strings |
+| `android/app/src/main/` | Manifest, ikona, usługa lokalizacji, dziennik szkicu i wybór plików |
+| `assets/rzeszow/`, `tool/map_pack/` | Dane OSM, licencja, narzędzie do budowania grafu i jego testy |
+| `test/` | Testy domeny, zapisu, próbek oraz interfejsu |
 
-Nie twórz pustych warstw. Przenieś demonstracyjny lib/domain do właściwej funkcji w pierwszym etapie, który jej potrzebuje. Interfejsy buduj na granicach urządzenia, zegara, danych i klienta HTTP. Długie operacje mają ładowanie, anulowanie, błąd z możliwością ponowienia i stan pusty.
+Baza Drift w wersji 1 działa w osobnym izolacie. Android przekazuje ścieżkę do katalogu `noBackupFilesDir`. Zmiana schematu wymaga jawnej migracji i testu zachowania historii. Dokładne wersje bibliotek zawiera `pubspec.lock`. Po zmianach zależności sprawdź różnice w tym pliku i uruchom `bash tool/check.sh`.
 
-**Wersje do wprowadzenia przy pierwszym zapisie w bazie.** Rozwiązanie zależności sprawdzone wspólnie dla wskazanego Fluttera. Dopisuj do istniejących sekcji pubspec, nie twórz drugich nagłówków. Wprowadzaj tylko potrzebne biblioteki. Przed wydaniem sprawdź aktualne poprawki i licencje.
-
-```yaml
-dependencies:
-  flutter_riverpod: 2.6.1
-  drift: 2.28.2
-  sqlite3_flutter_libs: 0.5.42
-  path_provider: 2.1.5
-dev_dependencies:
-  drift_dev: 2.28.3
-  build_runner: 2.15.1
-```
-
-Po dodaniu biblioteki uruchom `flutter pub get` i przejrzyj zmiany w pubspec.lock. Twórz bazę przez NativeDatabase.createInBackground w katalogu wsparcia aplikacji, w testach w pamięci. Zbuduj schemaVersion 1 i jawną strategię migracji. Każda zmiana schematu wymaga testu zachowania rzeczywistych danych. Po zdefiniowaniu tabel uruchom `dart run build_runner build`.
-
-`ProviderScope` otacza aplikację. Provider bazy zwalnia zasób przez `ref.onDispose`. Użyj `ref.watch` do odczytu danych UI i `ref.read` do akcji. Trwałe dane zapisuj podczas działania, nie dopiero w dispose. Po await sprawdzaj mounted. Dla źródła danych, do którego dostęp może zniknąć, implementuj obsługę odmowy i cofnięcia uprawnień.
+Testy konwertera wymagają Pythona 3.11+ z pakietem `osmium==4.4.0`. Z katalogu głównego uruchom `python -m unittest discover -s tool/map_pack`. Do normalnej kompilacji wystarczą gotowe dane w repozytorium.
 
 ## 5. Jeden etap pracy
 

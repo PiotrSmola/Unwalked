@@ -27,7 +27,7 @@ Od razu pokaż mapę przykładową. Wybór obszaru otwiera listę z datą danych
 
 ### 02   Mapa i odkrycia
 
-Cztery zakładki to Mapa, Spacer, Historia i Odkrycia. Ustawienia pod ikoną w nagłówku. Na mapie rozróżnij linią ciągłą i przerywaną odcinki znane i nowe. Dotknięcie odcinka pokazuje jego nazwę lub lokalne ID, długość i datę odkrycia.
+Cztery zakładki to Mapa, Spacer, Historia i Odkrycia. Ustawienia pod ikoną w nagłówku. Rysuj ulice ciągłymi liniami. Stan odkrycia pokazuj kolorem, szerokością linii i opisem na liście. Dotknięcie odcinka pokazuje jego nazwę lub lokalne ID, długość i datę odkrycia.
 
 ### 03   W drodze
 
@@ -43,7 +43,7 @@ Zaproponuj cel „Odkryj 300 m blisko domu”. Odznaki za pierwszy kilometr i pr
 
 ### Wygląd
 
-Ciemna zieleń i jasne tło, nowa droga w ciepłym kolorze, wyraźne wzory linii. Pod mapą lista dostępna dla TalkBack. Sprawdź słoneczny dzień, ciemny motyw i tekst powiększony do 200%.
+Jasny motyw ma jasne tło i ciemnozieloną trasę. W ciemnym motywie tło jest niemal czarne, karty grafitowe, a kolor trasy przygaszony. Nowe ulice mają ciepły kolor. Wszystkie linie na mapie są ciągłe. Pod mapą lista dostępna dla TalkBack. Sprawdź słoneczny dzień, ciemny motyw i tekst powiększony do 200%.
 
 ## Kiedy ulicę można zaliczyć
 
@@ -131,19 +131,19 @@ Zapis przypisz do pary obszar i wersja. Nową mapę otwieraj oddzielnie. Przenie
 
 ## Wersja osobista
 
-- [ ] **U01 • Pierwszy widok mapy**
+- [x] **U01 • Pierwszy widok mapy**
 
   Narysuj 22 krawędzie na podstawie assets/spacer-demo.json. Dodaj przesuwanie, skalę i legendę.
 
   **Odbiór.** Dotyk wybiera właściwy odcinek po zmianie skali. Pętla A daje 1400, B 800 m.
 
-- [ ] **U02 • Trwały postęp**
+- [x] **U02 • Trwały postęp**
 
   Dodaj Drift, repozytorium i obserwację obszaru. Transakcyjnie zapisuj spacer oraz zbiór jego odcinków.
 
   **Odbiór.** Restart zachowuje stan, powtórzenie drogi nie zawyża postępu. Usuń spacer i przelicz pokrycie.
 
-- [ ] **U03 • Próbki do odtwarzania**
+- [x] **U03 • Próbki do odtwarzania**
 
   Zbuduj odtwarzacz sztucznych punktów, indeks przestrzenny i dopasowanie w czystym Darcie.
 
@@ -169,7 +169,7 @@ Zapis przypisz do pary obszar i wersja. Nową mapę otwieraj oddzielnie. Przenie
 
 ## Beta do portfolio
 
-- [ ] **U07 • Generator pętli**
+- [x] **U07 • Generator pętli**
 
   Przenieś wyszukiwanie do izolatu. Dodaj zakres długości, kandydatów i wynik bez poprawnej trasy.
 
@@ -213,7 +213,7 @@ Dwa chodniki i zakręt przy wysokich budynkach łatwo pomylić. Odkładaj niejed
 
 ### Najbliższy krok
 
-Uruchom starter i sprawdź U01. Miejscowość wybierz dopiero w U04. Ukończenie U06 wystarczy do pierwszych samodzielnych spacerów. Dla publicznej bety zrealizuj U07–U10.
+Sprawdź na telefonie mapę centrum Rzeszowa, uprawnienia i pomiary podczas spaceru. Otwarte pola oznaczają zadania wymagające dalszych prób lub prac przed publicznym wydaniem. [Aktualny zakres i wyniki](STATUS.md).
 
 ## Dokumentacja źródłowa • przegląd 12.12.2026
 

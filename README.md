@@ -1,16 +1,42 @@
 # Unwalked
 
-An Android walking app for discovering new streets. The included demonstration compares two routes on a fictional network. Live recording and real maps are planned.
+Zaplanuj spacer z powrotem do punktu startu i zobacz, ile nowych ulic odkryjesz po drodze. Unwalked działa offline na Androidzie 7.0 i nowszym. Zawiera mapę treningową i centrum Rzeszowa. Interfejs jest dostępny po polsku i angielsku.
 
-## Status
+<p>
+  <img src="docs/screenshots/rzeszow-dark.png" width="270" alt="Dwie propozycje spaceru od Rynku w Rzeszowie w trybie ciemnym">
+  <img src="docs/screenshots/rzeszow-light.png" width="270" alt="Ta sama mapa z jasnym tłem i podświetloną trasą">
+</p>
 
-Flutter starter with Polish and English UI. No APK has been published.
+Dane mapy © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Baza pochodna](assets/rzeszow/graph.json) · [Źródło, zakres i sposób przetwarzania](assets/rzeszow/README.md)
 
-## Run locally
+## Pierwszy spacer
 
-Use Flutter 3.50.1, Dart 3.14 and JDK 21 with the Android SDK.
+1. Na mapie treningowej wybierz **Pętlę A** i **Symuluj spacer**. Podsumowanie pokazuje 1 400 nowych metrów. Po zapisaniu pokrycie rośnie z 59,1% do 90,9%. Kolejne przejście tej samej pętli daje 0 nowych metrów.
+2. Dotknij nazwy mapy i wybierz **Rzeszów · Centrum**. Historia każdej mapy jest osobna. Przytrzymaj mapę, aby przenieść start. Dotknięcie odcinka pokazuje jego szczegóły i pozwala wykluczyć go z planowania.
+3. Ustaw dystans od 300 m do 10 km. Planer szuka pętli w granicach ±10% celu i preferuje nowe odcinki. Przy braku trasy zmień start lub dystans. Na miejscu sprawdzaj znaki i dostępność przejść.
+4. **Zacznij spacer** włącza nagrywanie po uzyskaniu zgody na dokładną lokalizację. Pauza, wznowienie i zakończenie są dostępne w aplikacji oraz w powiadomieniu, jeśli jest włączone.
+5. Obejrzyj wynik i zapisz spacer lub odrzuć szkic. W **Historii** można usunąć zapis. **Odkrycia** pokazują cel tygodniowy i odznaki.
 
-    bash tool/check.sh
-    flutter run
+<p>
+  <img src="docs/screenshots/demo.png" width="230" alt="Przykładowe pętle na fikcyjnej mapie">
+  <img src="docs/screenshots/summary.png" width="230" alt="Podsumowanie przykładowego spaceru przed zapisem">
+</p>
 
-[Roadmap (PL)](docs/PLAN.md) · [Implementation guide (PL)](docs/REALIZACJA.md) · [Build guide (PL)](docs/WARSZTAT.md)
+## Dane i prywatność
+
+Aplikacja przechowuje pomiary GPS w prywatnym szkicu do chwili zapisu lub odrzucenia. Po przerwaniu procesu można odzyskać szkic. Historia zawiera identyfikatory dopasowanych odcinków, czas i statystyki. Przerwy sygnału i niejednoznaczne dopasowania mogą obniżyć wynik. Odkryty dystans jest liczony raz dla obu kierunków przejścia.
+
+W ustawieniach można wyeksportować i wczytać kopię JSON. Plik zawiera historię i ustawienia bez surowych współrzędnych GPS. Same odcinki umożliwiają odtworzenie części trasy. Przechowuj kopię w zaufanym miejscu. Import sprawdza sumę kontrolną i nie duplikuje tych samych spacerów.
+
+## Uruchomienie
+
+Użyte wersje to Flutter 3.50.3 z Dartem 3.14.3, JDK 21 i Android SDK 36. Skrypt pobiera przypięte zależności, generuje pliki lokalizacji i bazy Drift, sprawdza formatowanie, uruchamia analizę oraz testy.
+
+```bash
+bash tool/check.sh
+flutter run
+```
+
+Lokalne APK można zbudować poleceniem `flutter build apk --release --no-pub`. Bez skonfigurowanego klucza wydawcy kompilacja korzysta z klucza testowego Androida. Nie ma jeszcze publicznego wydania. Próby terenowe i aktualizacja z zachowaniem danych pozostają do sprawdzenia na telefonie.
+
+[Stan i testy](docs/STATUS.md) · [Plan](docs/PLAN.md) · [Założenia techniczne](docs/REALIZACJA.md) · [Budowa i podpis](docs/WARSZTAT.md) · [Licencja fontu Manrope](assets/fonts/OFL.txt)

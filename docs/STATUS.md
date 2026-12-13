@@ -1,12 +1,14 @@
-# Unwalked • stan prac
+# Unwalked · 0.1.0-beta.1+2
 
-- Wersja bazowa 0.0.1+1. Działa tylko demonstracja PL/EN na lokalnych danych.
-- Ostatnia kontrola startowa: analiza bez uwag, 2 testy, lokalny build i próba procesu podpisywania na oddzielnej kopii. Brak testu na fizycznym telefonie i brak opublikowanego wydania.
-- Najbliższe zadanie **U01**. Narysuj 22 krawędzie na podstawie assets/spacer-demo.json. Dodaj przesuwanie, skalę i legendę.
-- Zakres stały: 0 zł, Android, prywatne dane lokalne. Unwalked odkrywa piesze odcinki z lokalnej mapy OSM, liczy pokrycie bez duplikatów, zapisuje tylko świadomie włączony spacer i proponuje pętle z powrotem. Użyj danych Geofabrik zgodnie z ODbL. Bez płatnych map, publicznych kafelków offline i zewnętrznego routingu.
-- Pierwsze użycie osobiste po U06, przygotowanie bety po U10.
-- Źródło ustaleń: PLAN.md. Technika bieżącego zadania: REALIZACJA.md. Polecenia i diagnoza: WARSZTAT.md.
+Android 7.0+ · stan na 13 grudnia 2026 · lokalna wersja testowa
 
-## Po każdym etapie zastąp stan powyżej
+- Dostępne są mapa treningowa i centrum Rzeszowa z 8 258 odcinkami o łącznej długości 137,9 km. Planowanie, historia i odkrycia działają offline.
+- Nagrywanie uruchamiane przez użytkownika ma pauzę, powiadomienie, odzyskiwanie szkicu i podgląd przed zapisem. Historia i kopia JSON zawierają dopasowane odcinki oraz statystyki. Szkic z pomiarami jest usuwany po zapisie lub odrzuceniu.
+- `bash tool/check.sh` zakończył się pomyślnie. Analiza bez uwag, 18 testów Fluttera. Generator Drift ostrzega o starszej wersji pakietu analyzer. Dwa testy konwertera OSM przeszły w Pythonie.
+- Ręcznie sprawdzono interfejs Fluttera w Chromium z testową bazą SQLite. Próby objęły wybór map i pętli, powiększanie, przesuwanie, wybór ulicy, formularz dystansu, zapis, ponowne przejście, usunięcie, zmianę języka i motywu oraz ekrany 320 × 640, 393 × 852 i obrót do 760 × 360. Testy widżetów obejmują powiększenie tekstu do 200% w PL i EN.
+- Zbudowano lokalne APK trybu release i sprawdzono podpis testowy, wersję, uprawnienia, sumy SHA-256 APK i mapy. Brak publicznego wydania.
 
-Zapisz w maksymalnie 15 wierszach: zadanie i gałąź, co działa, wykonane kontrole, niezweryfikowane elementy, decyzje, blokady, następne ID i pierwsze konkretne polecenie lub test. Nie przechowuj danych prywatnych. Historię odtwarzaj z Git.
+## Pozostałe próby na urządzeniu
+
+1. **U04–U06**. Po `bash tool/check.sh` uruchomić `flutter run --profile` na telefonie. Zweryfikować 20 miejsc w Rzeszowie, nagrywanie przez 30 minut z połową czasu przy zablokowanym ekranie, odmowę i cofnięcie zgody oraz powrót do szkicu po utracie procesu. Porównać wyniki pięciu tras i zużycie baterii.
+2. **U08–U10**. Sprawdzić TalkBack, płynność mapy, systemowy wybór pliku i odtworzenie kopii. Przed publikacją zweryfikować aktualizację z zachowaniem historii oraz stały podpis wydawcy.

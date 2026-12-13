@@ -45,7 +45,7 @@ Interfejs `LocationSource` zwraca próbki zawierające czas UTC, czas monotonicz
 
 ## U04 • prawdziwe dane i proces tworzenia mapy
 
-Pierwszy obszar wybierz wokół znanych, publicznie dostępnych ulic. Nie zakładaj miejsca zamieszkania właściciela. Poinformuj go o wyborze przed publikacją mapy. Zestaw demonstracyjny pozwala wcześniej zamknąć U01–U03.
+Pierwszy obszar to centrum Rzeszowa. [Opis pakietu i konwertera](../assets/rzeszow/README.md) zawiera źródło, datę, licencję i sposób odtworzenia bazy.
 
 1. Na komputerze użyj wolnego narzędzia osmium-tool i skryptu w Pythonie 3 z biblioteką standardową lub własnego programu Dart. Pobierz właściwy wycinek regionalny PBF z Geofabrik. Zapisz datę i SHA-256. Nie korzystaj z płatnych geokoderów, serwerów tras ani publicznych kafelków offline.
 2. Wytnij okolicę. Zmienne WEST, SOUTH, EAST, NORTH oznaczają granice w stopniach, długość przed szerokością. Wybierz świeżą nazwę pliku wynikowego. Wywołania zakładają zainstalowane osmium-tool.
