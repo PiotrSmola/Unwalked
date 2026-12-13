@@ -1,0 +1,212 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart';
+
+import '../domain/graph.dart';
+import 'database.dart';
+
+class Entry {
+  Entry(this.walk, Iterable<String> path) : path = List.unmodifiable(path);
+  final Walk walk;
+  final List<String> path;
+  DateTime get date => DateTime.fromMillisecondsSinceEpoch(walk.start);
+  Map<String, dynamic> toJson() => {'record': walk.toJson(), 'path': path};
+}
+
+class Progress {
+  Progress(this.graph, List<Entry> all) {
+    known.addAll(graph.initial);
+    for (final e in all) {
+      if (e.walk.area != graph.key) continue;
+      history.add(e);
+      var gained = 0;
+      for (final id in e.path) {
+        if (!graph.edges.containsKey(id))
+          throw const FormatException('Unknown edge');
+        if (known.add(id)) {
+          first[id] = e.date;
+          gained += graph.edges[id]!.mm;
+        }
+      }
+      gains[e.walk.id] = gained;
+    }
+  }
+  final Graph graph;
+  final known = <String>{};
+  final first = <String, DateTime>{};
+  final gains = <String, int>{};
+  final history = <Entry>[];
+  int get covered => graph.length(known);
+  int week(DateTime now) {
+    final monday = DateTime(now.year, now.month, now.day - now.weekday + 1);
+    final next = DateTime(monday.year, monday.month, monday.day + 7);
+    return graph.length(
+      first.keys.where(
+        (id) => !first[id]!.isBefore(monday) && first[id]!.isBefore(next),
+      ),
+    );
+  }
+}
+
+class Journal {
+  const Journal(this.records, this.prefs);
+  final List<Entry> records;
+  final Map<String, String> prefs;
+  Set<String> closed(Graph g) => {
+    ...(jsonDecode(prefs['closed.${g.key}'] ?? '[]') as List).cast<String>(),
+  };
+
+  String backup() {
+    final body = {
+      'schema': 1,
+      'records': records.map((e) => e.toJson()).toList(),
+      'settings': prefs,
+    };
+    return jsonEncode({
+      ...body,
+      'sha256': sha256.convert(utf8.encode(jsonEncode(body))).toString(),
+    });
+  }
+
+  static Journal preview(String text, List<Graph> maps) {
+    try {
+      final data = jsonDecode(text) as Map<String, dynamic>;
+      final hash = data.remove('sha256');
+      if (data['schema'] != 1 ||
+          hash != sha256.convert(utf8.encode(jsonEncode(data))).toString()) {
+        throw const FormatException();
+      }
+      final catalog = {for (final g in maps) g.key: g};
+      final ids = <String>{};
+      final records = <Entry>[];
+      bool legal(String s) => RegExp(r'^[a-zA-Z0-9:@._-]{1,120}$').hasMatch(s);
+      for (final item in data['records']) {
+        final walk = Walk.fromJson(item['record']);
+        final graph = catalog[walk.area];
+        final path = List<String>.from(item['path']);
+        if (!legal(walk.id) ||
+            !ids.add(walk.id) ||
+            !legal(walk.area) ||
+            walk.duration < 0 ||
+            walk.duration > 604800000 ||
+            walk.start < 0 ||
+            walk.start > 4102444800000 ||
+            walk.distance < 0 ||
+            walk.distance > 1000000000 ||
+            walk.uncertain < 0 ||
+            walk.gaps < 0 ||
+            path.any(
+              (s) =>
+                  !legal(s) || (graph != null && !graph.edges.containsKey(s)),
+            )) {
+          throw const FormatException();
+        }
+        records.add(Entry(walk, path));
+      }
+      final prefs = Map<String, String>.from(data['settings']);
+      for (final MapEntry(:key, :value) in prefs.entries) {
+        final ok = switch (key) {
+          'locale' => ['system', 'pl', 'en'].contains(value),
+          'theme' => ['system', 'light', 'dark'].contains(value),
+          'goal' => ['300', '500', '1000', '2000', '5000'].contains(value),
+          'area' => legal(value),
+          _ =>
+            key.startsWith('closed.') &&
+                legal(key.substring(7)) &&
+                (jsonDecode(value) as List).cast<String>().every(
+                  (s) =>
+                      legal(s) &&
+                      (catalog[key.substring(7)]?.edges.containsKey(s) ?? true),
+                ),
+        };
+        if (!ok) throw const FormatException();
+      }
+      return Journal(records, prefs);
+    } catch (_) {
+      throw const FormatException('Invalid backup');
+    }
+  }
+}
+
+class Repository {
+  Repository(this.db);
+  final WalkDatabase db;
+
+  Stream<Journal> watch() {
+    return db
+        .customSelect(
+          '''
+      SELECT w.*, s.edge FROM walks w LEFT JOIN steps s ON w.id = s.walk
+      ORDER BY w.start, w.id, s.sequence
+    ''',
+          readsFrom: {db.walks, db.steps, db.preferences},
+        )
+        .watch()
+        .asyncMap((rows) async {
+          final walks = <String, Walk>{}, steps = <String, List<String>>{};
+          for (final row in rows) {
+            final id = row.read<String>('id');
+            walks.putIfAbsent(id, () => db.walks.map(row.data));
+            final edge = row.readNullable<String>('edge');
+            if (edge != null) (steps[id] ??= []).add(edge);
+          }
+          final prefs = await db.select(db.preferences).get();
+          return Journal(
+            [for (final w in walks.values) Entry(w, steps[w.id] ?? [])],
+            {for (final p in prefs) p.name: p.value},
+          );
+        });
+  }
+
+  Future<bool> contains(String id) async =>
+      await (db.select(
+        db.walks,
+      )..where((w) => w.id.equals(id))).getSingleOrNull() !=
+      null;
+
+  Future<void> save(Entry entry) => db.transaction(() async {
+    final walk = entry.walk;
+    if (await contains(walk.id)) {
+      final previous = await (db.select(
+        db.walks,
+      )..where((w) => w.id.equals(walk.id))).getSingle();
+      final steps =
+          await (db.select(db.steps)
+                ..where((s) => s.walk.equals(walk.id))
+                ..orderBy([(s) => OrderingTerm.asc(s.sequence)]))
+              .get();
+      if (previous != walk ||
+          jsonEncode(steps.map((s) => s.edge).toList()) !=
+              jsonEncode(entry.path)) {
+        throw const FormatException('Conflicting walk');
+      }
+      return;
+    }
+    await db.into(db.walks).insert(walk);
+    await db.batch(
+      (b) => b.insertAll(db.steps, [
+        for (final (i, id) in entry.path.indexed)
+          Step(walk: walk.id, sequence: i, edge: id),
+      ]),
+    );
+  });
+  Future<void> remove(String id) async {
+    await (db.delete(db.walks)..where((w) => w.id.equals(id))).go();
+  }
+
+  Future<void> set(String key, String value) async {
+    await db
+        .into(db.preferences)
+        .insertOnConflictUpdate(Preference(name: key, value: value));
+  }
+
+  Future<void> restore(Journal source) => db.transaction(() async {
+    for (final record in source.records) {
+      await save(record);
+    }
+    for (final p in source.prefs.entries) {
+      await set(p.key, p.value);
+    }
+  });
+}
