@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "tag": "Training map",
+  "heading": "Find new streets",
+  "question": "Both walks are 2 km long. Choose the one that uncovers more streets.",
+  "show": "Show result",
+  "hide": "Try again",
+  "answer": "new meters",
+  "extra": "Area explored",
+  "note": "Example with fictional streets. GPS is off."
+}

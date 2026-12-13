@@ -1,0 +1,11 @@
+{
+  "@@locale": "pl",
+  "tag": "Mapa ćwiczebna",
+  "heading": "Odkryj więcej ulic",
+  "question": "Obie pętle mają 2 km. Wybierz tę, na której odkryjesz więcej ulic.",
+  "show": "Pokaż wynik",
+  "hide": "Spróbuj ponownie",
+  "answer": "nowych metrów",
+  "extra": "Pokrycie obszaru",
+  "note": "Przykład na fikcyjnych ulicach. GPS jest wyłączony."
+}

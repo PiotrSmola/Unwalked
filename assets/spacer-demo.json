@@ -1,0 +1,222 @@
+{
+  "title": "Miasto demonstracyjne",
+  "schema": 1,
+  "description": "Dane sztuczne, odległości w metrach, oś x w prawo, y w dół. Wszystkie krawędzie dwukierunkowe.",
+  "nodes": {
+    "A": [
+      0,
+      0
+    ],
+    "B": [
+      200,
+      0
+    ],
+    "C": [
+      400,
+      0
+    ],
+    "D": [
+      600,
+      0
+    ],
+    "E": [
+      800,
+      0
+    ],
+    "F": [
+      0,
+      200
+    ],
+    "G": [
+      200,
+      200
+    ],
+    "H": [
+      400,
+      200
+    ],
+    "I": [
+      600,
+      200
+    ],
+    "J": [
+      800,
+      200
+    ],
+    "K": [
+      0,
+      400
+    ],
+    "L": [
+      200,
+      400
+    ],
+    "M": [
+      400,
+      400
+    ],
+    "N": [
+      600,
+      400
+    ],
+    "O": [
+      800,
+      400
+    ]
+  },
+  "edges": [
+    {
+      "id": "AB",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "AF",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "BC",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "BG",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "CD",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "CH",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "DE",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "DI",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "EJ",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "FG",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "FK",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "GH",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "GL",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "HI",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "HM",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "IJ",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "IN",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "JO",
+      "length_m": 200,
+      "visited": false
+    },
+    {
+      "id": "KL",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "LM",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "MN",
+      "length_m": 200,
+      "visited": true
+    },
+    {
+      "id": "NO",
+      "length_m": 200,
+      "visited": true
+    }
+  ],
+  "start": "L",
+  "target_m": 2000,
+  "tolerance": 0.1,
+  "candidates": {
+    "A": {
+      "nodes": [
+        "L",
+        "K",
+        "F",
+        "A",
+        "B",
+        "C",
+        "D",
+        "I",
+        "N",
+        "M",
+        "L"
+      ],
+      "distance_m": 2000,
+      "new_m": 1400,
+      "after_m": 4000
+    },
+    "B": {
+      "nodes": [
+        "L",
+        "G",
+        "B",
+        "C",
+        "D",
+        "E",
+        "J",
+        "O",
+        "N",
+        "M",
+        "L"
+      ],
+      "distance_m": 2000,
+      "new_m": 800,
+      "after_m": 3400
+    }
+  },
+  "total_m": 4400,
+  "initial_m": 2600
+}
