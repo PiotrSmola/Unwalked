@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "rzeszow",
+  "revision": "2026-12-12-1",
+  "title": "Rzeszów · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    21.991,
+    50.026,
+    22.018,
+    50.047
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/podkarpackie/podkarpackie-261212.osm.pbf",
+  "sourceSha256": "aa9fc0e3f6b85af13920f402f0c723d3912ffcec59a7b4361db8d1106baf03c9",
+  "sha256": "b224430addf601ab0c7e25166646f0a9cfb5d4ee5317f7bd42c286e87951cd1d",
+  "bytes": 1977230,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

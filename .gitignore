@@ -65,3 +65,5 @@ artifacts/
 *.pbf
 *.db
 *.db-*
+
+__pycache__/

@@ -10,6 +10,13 @@ Pierwszy cel to jeden wiarygodnie zaliczony spacer w znanej okolicy, z telefonem
 
 **Budżet** — 0 zł dodatkowych usług dla programisty i użytkownika. Android, Flutter, PL/EN, brak płatnego zaplecza. Nazwa robocza, dostępność prawna do weryfikacji.
 
+## Zakres wersji 0.1
+
+- Pierwszy rzeczywisty pakiet obejmuje centrum Rzeszowa. Początek propozycji w okolicy Rynku można przestawić na mapie.
+- Dane treningowe mają odrębną historię. Nagranie systemowe jest dostępne tylko na rzeczywistej mapie.
+- Prywatna baza Drift i dziennik GPS korzystają z katalogu aplikacji. Kopie JSON przenoszą jedynie ustawienia, identyfikatory odcinków oraz statystyki.
+- Weryfikacja terenowa, pomiary baterii i aktualizacja na fizycznym telefonie pozostają osobnymi próbami.
+
 ## Jak wygląda jeden spacer
 
 Telefon ma pokazać, gdzie jeszcze nie byłeś, a po powrocie uczciwie policzyć odkryte metry.
