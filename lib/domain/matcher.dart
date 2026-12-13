@@ -76,8 +76,9 @@ class _Grid {
           final options = links[(u, v)];
           if (options == null ||
               options.length != 1 ||
-              options.first.metres > 12)
+              options.first.metres > 12) {
             continue;
+          }
           bridge = options.first;
           if (bridge == e || bridge == f) continue;
         }
@@ -110,8 +111,9 @@ List<_Span> _best(
         if (parts.isEmpty) continue;
         final length = parts.fold(0.0, (d, s) => d + (s.end - s.start).abs());
         if (length > motion.magnitude * 1.6 + 2 ||
-            length < motion.magnitude * 0.4)
+            length < motion.magnitude * 0.4) {
           continue;
+        }
         final score =
             a.snap.distance +
             b.snap.distance +
@@ -127,8 +129,9 @@ List<_Span> _best(
   final sorted = options.values.toList()
     ..sort((a, b) => a.score.compareTo(b.score));
   if (sorted.isEmpty ||
-      (sorted.length > 1 && sorted[1].score - sorted.first.score < 1.2))
+      (sorted.length > 1 && sorted[1].score - sorted.first.score < 1.2)) {
     return [];
+  }
   return sorted.first.spans;
 }
 

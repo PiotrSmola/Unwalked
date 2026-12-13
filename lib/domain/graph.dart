@@ -92,6 +92,10 @@ class Graph {
   final int bytes;
   bool get isDemo => key == 'demo@1';
   late final int total = length(edges.keys);
+  late final _localIds = {
+    for (final (index, id) in edges.keys.indexed) id: index + 1,
+  };
+  String label(String id) => isDemo ? id : '#${_localIds[id]}';
   int length(Iterable<String> path) =>
       path.fold(0, (sum, id) => sum + edges[id]!.mm);
   int fresh(Iterable<String> path, Set<String> known) =>

@@ -34,8 +34,9 @@ void main() {
           inInclusiveRange(metres * 900, metres * 1100),
         );
       }
-      if (paths.length > 1)
+      if (paths.length > 1) {
         expect(paths.first.toSet(), isNot(paths.last.toSet()));
+      }
     }
   });
 }

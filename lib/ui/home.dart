@@ -1,0 +1,406 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/graph.dart';
+import '../domain/planner.dart';
+import '../core/journal.dart';
+import '../core/device.dart';
+import '../l10n/strings.dart';
+import 'style.dart';
+import 'area_canvas.dart';
+import 'stats.dart';
+import 'settings.dart';
+
+part 'planning.dart';
+part 'walk.dart';
+
+class Home extends StatefulWidget {
+  const Home({
+    super.key,
+    required this.repo,
+    required this.log,
+    required this.maps,
+  });
+  final Repository repo;
+  final Journal log;
+  final List<Graph> maps;
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+typedef _Request = ({
+  Graph g,
+  String start,
+  int metres,
+  Set<String> known,
+  Set<String> closed,
+});
+List<List<String>> _search(_Request r) =>
+    plan(r.g, r.start, r.metres, r.known, r.closed);
+
+class _HomeState extends State<Home> {
+  late Graph graph;
+  late Progress progress;
+  late String start;
+  late Set<String> closed;
+  int tab = 0, metres = 2000, choice = 0, request = 0;
+  bool searching = false, busy = false, broken = false;
+  List<List<String>> routes = [];
+  List<String> get selected => routes.isEmpty ? const [] : routes[choice];
+  Entry? draft;
+  String? previewStart;
+  Map live = const {};
+  StreamSubscription? eventsSub;
+  bool get recording =>
+      live['state'] == 'recording' || live['state'] == 'paused';
+  bool get locked =>
+      recording || draft != null || busy || broken || live['state'] == 'draft';
+  Strings get t => context.t;
+
+  Graph lookup(String? key) => widget.maps.firstWhere(
+    (m) => m.key == key,
+    orElse: () => widget.maps.first,
+  );
+  void update(VoidCallback action) {
+    if (mounted) setState(action);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _load(lookup(widget.log.prefs['area']));
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      eventsSub = events.receiveBroadcastStream().listen(
+        (event) => _status(event),
+        onError: (_) => message(t.error),
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) => _recover());
+    }
+  }
+
+  @override
+  void didUpdateWidget(Home old) {
+    super.didUpdateWidget(old);
+    if (widget.log == old.log) return;
+    final area = widget.log.prefs['area'];
+    if (!locked && old.log.prefs['area'] != area && lookup(area) != graph) {
+      _load(lookup(area));
+      return;
+    }
+    final p = Progress(graph, widget.log.records),
+        next = widget.log.closed(graph);
+    final refresh =
+        !setEquals(progress.known, p.known) || !setEquals(next, closed);
+    progress = p;
+    closed = next;
+    if (refresh) _plan();
+  }
+
+  void _load(Graph g) {
+    graph = g;
+    progress = Progress(graph, widget.log.records);
+    start = g.start;
+    closed = widget.log.closed(g);
+    metres = 2000;
+    _plan();
+  }
+
+  void _plan() {
+    final ticket = ++request;
+    routes = [];
+    choice = 0;
+    final query = (
+      g: graph,
+      start: start,
+      metres: metres,
+      known: progress.known,
+      closed: closed,
+    );
+    searching = !graph.isDemo;
+    if (!searching) {
+      routes = _search(query);
+      return;
+    }
+    compute(_search, query).then(
+      (value) {
+        if (ticket == request) {
+          update(() {
+            routes = value;
+            searching = false;
+          });
+        }
+      },
+      onError: (_) {
+        if (ticket == request && mounted) {
+          update(() => searching = false);
+          message(t.error);
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    eventsSub?.cancel();
+    super.dispose();
+  }
+
+  void message(String text) {
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(text)));
+    }
+  }
+
+  Future<void> guard(Future<void> Function() task) async {
+    try {
+      await task();
+    } catch (_) {
+      if (mounted) message(t.error);
+    }
+  }
+
+  void go(int index) => update(() => tab = index);
+  void sources() => showSources(context);
+  void settings() => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => Settings(maps: widget.maps, locked: locked),
+    ),
+  );
+  void area() {
+    if (locked) {
+      message(t.locked);
+      go(1);
+      return;
+    }
+    sheet(context, [
+      Text(t.area, style: type(24)),
+      gap(),
+      for (final g in widget.maps)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(
+            g.isDemo ? Icons.route_outlined : Icons.location_city_outlined,
+          ),
+          title: Text(context.name(g), style: type(17)),
+          subtitle: Text(
+            g.isDemo
+                ? '${t.sample} · ${g.bytes ~/ 1000} kB'
+                : "OpenStreetMap · Geofabrik\n${g.key.split('@').last.substring(0, 10)} · ${context.numFmt(g.bytes / 1000000)} MB",
+          ),
+          trailing: graph == g
+              ? Icon(Icons.check_circle, color: context.green)
+              : null,
+          onTap: () {
+            Navigator.pop(context);
+            _switch(g);
+          },
+        ),
+      if (widget.maps.length < 2) Text(t.unavailable),
+      gap(),
+      TextButton.icon(
+        onPressed: sources,
+        icon: const Icon(Icons.info_outline),
+        label: Text(t.sources),
+      ),
+    ]);
+  }
+
+  void _switch(Graph g) {
+    update(() {
+      tab = 0;
+      if (g != graph) _load(g);
+    });
+    guard(() => widget.repo.set('area', g.key));
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    final labels = [t.map, t.walk, t.history, t.discoveries];
+    const icons = [
+      Icons.map_outlined,
+      Icons.directions_walk_rounded,
+      Icons.history_rounded,
+      Icons.emoji_events_outlined,
+    ];
+    final main = switch (tab) {
+      0 => _map(),
+      1 => _walk(),
+      2 => History(
+        progress: progress,
+        repo: widget.repo,
+        log: widget.log,
+        maps: widget.maps,
+        openMap: () => go(0),
+      ),
+      _ => Discoveries(progress: progress, repo: widget.repo, log: widget.log),
+    };
+    return PopScope(
+      canPop: tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) go(0);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(19, 5, 12, 0),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Brand(),
+                          ),
+                        ),
+                        if (recording && tab != 1)
+                          IconButton(
+                            tooltip: t.ongoing,
+                            onPressed: () => go(1),
+                            icon: const Icon(
+                              Icons.fiber_manual_record,
+                              color: Colors.deepOrange,
+                            ),
+                          ),
+                        IconButton(
+                          tooltip: t.settings,
+                          onPressed: settings,
+                          icon: const Icon(Icons.settings_outlined),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      key: ValueKey((
+                        tab,
+                        graph.key,
+                        draft?.walk.id,
+                        recording,
+                      )),
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+                      children: [
+                        InkWell(
+                          onTap: area,
+                          borderRadius: BorderRadius.circular(12),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 46),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.place_outlined,
+                                  color: c.green,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    c.large && graph.isDemo
+                                        ? '${c.name(graph)} · ${t.example}'
+                                        : c.name(graph),
+                                    style: type(16, color: c.green),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_down, color: c.green),
+                                if (graph.isDemo && !c.large) ...[
+                                  const SizedBox(width: 4),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: c.tint,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      t.example,
+                                      style: type(11, color: c.green),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        main,
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.card,
+            border: Border(top: BorderSide(color: c.line)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, label) in labels.indexed)
+                  Expanded(
+                    child: Semantics(
+                      selected: tab == i,
+                      button: true,
+                      child: InkWell(
+                        onTap: () => go(i),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 15,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: i == tab ? c.tint : null,
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Icon(
+                                  icons[i],
+                                  size: 24,
+                                  color: i == tab ? c.green : c.mute,
+                                ),
+                              ),
+                              gap(2),
+                              Text(
+                                label,
+                                textAlign: TextAlign.center,
+                                style: type(
+                                  12,
+                                  color: i == tab ? c.green : c.mute,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

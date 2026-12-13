@@ -22,8 +22,9 @@ class Progress {
       history.add(e);
       var gained = 0;
       for (final id in e.path) {
-        if (!graph.edges.containsKey(id))
+        if (!graph.edges.containsKey(id)) {
           throw const FormatException('Unknown edge');
+        }
         if (known.add(id)) {
           first[id] = e.date;
           gained += graph.edges[id]!.mm;
