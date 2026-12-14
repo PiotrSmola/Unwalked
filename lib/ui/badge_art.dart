@@ -53,9 +53,10 @@ class TrailBadge extends StatelessWidget {
   }
 }
 
-const _ink = 0x142738, _ivory = 0xfff4d5, _amber = 0xffb534;
-const _cherry = 0xec5542, _gold = 0xffdc76, _ice = 0xc3eeec;
-const _mint = 0x62d6ac, _teal = 0x157873, _navy = 0x243f59;
+// Shared outlines and reflections stay neutral. Scene colours belong to each motif.
+const _ink = 0x191919, _white = 0xffffff, _amber = 0xffac14;
+const _cherry = 0xf43930, _gold = 0xffd442, _ice = 0xd3f4ff;
+const _mint = 0x40e597, _teal = 0x057d66;
 
 enum _Frame { round, shield, hex, arch }
 
@@ -70,45 +71,45 @@ class _Enamel extends CustomPainter {
     final s = _Studio(canvas);
     switch (badge) {
       case Achievement.firstWalk:
-        s.seal(_Frame.round, _mint, 0x136060, 0x83dec1, s.boot);
+        s.seal(_Frame.round, _mint, 0x00875c, 0x8bf0ba, s.boot);
       case Achievement.newTrail:
-        s.seal(_Frame.hex, _gold, 0x14798a, 0xc3efe3, s.signs);
+        s.seal(_Frame.hex, _gold, 0x048acd, 0xafeafa, s.signs);
       case Achievement.kilometre:
-        s.seal(_Frame.shield, 0xffab5d, 0xe94e3d, 0xffd877, s.summit);
+        s.seal(_Frame.shield, 0xff902b, 0xff4a2d, 0xffda49, s.summit);
       case Achievement.steadyPace:
-        s.seal(_Frame.round, 0x9bdffc, 0x374b95, 0x6abdd3, s.timer);
+        s.seal(_Frame.round, 0x8ee0ff, 0x244ee0, 0x47c8ff, s.timer);
       case Achievement.earlyBird:
-        s.seal(_Frame.arch, 0xffbe55, 0xea6554, 0xffd37d, s.sunrise);
+        s.seal(_Frame.arch, 0xffb025, 0xff5843, 0xffd64b, s.sunrise);
       case Achievement.nightOwl:
-        s.seal(_Frame.hex, 0xc0adff, 0x232551, 0x7465ad, s.owl);
+        s.seal(_Frame.hex, 0xc39aff, 0x231354, 0x8150de, s.owl);
       case Achievement.weekend:
-        s.seal(_Frame.round, 0xff9f61, 0x194765, 0x527c95, s.camp);
+        s.seal(_Frame.round, 0xff8c32, 0x122564, 0x487bc9, s.camp);
       case Achievement.weekdays:
-        s.seal(_Frame.shield, _mint, 0x137369, 0x70cda1, s.calendar);
+        s.seal(_Frame.shield, _mint, 0x009255, 0x9fe884, s.calendar);
       case Achievement.fiveWalks:
-        s.seal(_Frame.arch, 0xf0cd75, 0x276d85, 0x9bdac6, s.pack);
+        s.seal(_Frame.arch, 0xffcc48, 0x148ecd, 0xa2ebff, s.pack);
       case Achievement.twentyWalks:
-        s.seal(_Frame.hex, 0xf1a371, 0x3b5285, 0xffb699, s.lodge);
+        s.seal(_Frame.hex, 0xff894c, 0x6a48ad, 0xffaa73, s.lodge);
       case Achievement.tenKm:
-        s.seal(_Frame.round, _gold, 0x16496a, 0x269da2, s.compass);
+        s.seal(_Frame.round, _gold, 0x035391, 0x00c5c6, s.compass);
       case Achievement.twentyFiveKm:
-        s.seal(_Frame.arch, 0x8ddcec, 0x2d71a4, 0xffd991, s.bridge);
+        s.seal(_Frame.arch, 0x75dafa, 0x1279cd, 0xffdb9c, s.bridge);
       case Achievement.hundredKm:
-        s.seal(_Frame.shield, _gold, 0x692843, 0xd2494d, s.century);
+        s.seal(_Frame.shield, _gold, 0x870d31, 0xee2434, s.century);
       case Achievement.fiveHours:
-        s.seal(_Frame.hex, 0xffb991, 0x473074, 0xbd658c, s.hourglass);
+        s.seal(_Frame.hex, 0xffae75, 0x54149a, 0xe35e9f, s.hourglass);
       case Achievement.fourWeeks:
-        s.seal(_Frame.arch, _mint, 0x4caace, 0xfbefb2, s.balloon);
+        s.seal(_Frame.arch, 0x69da87, 0x36abfb, 0xd3f6fe, s.balloon);
       case Achievement.tenDays:
-        s.seal(_Frame.round, 0xff8990, 0xb93c63, 0xffaf7b, s.camera);
+        s.seal(_Frame.round, 0xff7796, 0xdf1663, 0xff9961, s.camera);
       case Achievement.quarter:
-        s.seal(_Frame.hex, 0xfaa16a, 0x113c56, 0x47b7aa, s.map);
+        s.seal(_Frame.hex, 0xff884e, 0x026d61, 0x39d9a1, s.map);
       case Achievement.half:
-        s.seal(_Frame.shield, 0xbddaf9, 0x245590, 0x93d9ed, s.binoculars);
+        s.seal(_Frame.shield, 0xb0dcff, 0x1b66c8, 0x91dffc, s.binoculars);
       case Achievement.threeQuarters:
-        s.seal(_Frame.arch, _gold, 0x61579d, 0xff9675, s.lighthouse);
+        s.seal(_Frame.arch, _gold, 0x6040cf, 0xff8167, s.lighthouse);
       case Achievement.wholeMap:
-        s.seal(_Frame.round, _gold, 0x183154, 0x305b83, s.earth);
+        s.seal(_Frame.round, _gold, 0x162164, 0x2167c3, s.earth);
     }
     canvas.restore();
   }
@@ -176,7 +177,7 @@ class _Studio {
     stroke,
   );
 
-  void sparkle(double x, double y, double r, [int tint = _ivory]) {
+  void sparkle(double x, double y, double r, [int tint = _white]) {
     canvas.save();
     canvas.translate(x, y);
     canvas.scale(r / 5);
@@ -250,9 +251,9 @@ class _Studio {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            color(_ivory),
+            color(_white),
             color(rim),
-            color(_ivory),
+            color(_white),
             color(rim),
             Color.lerp(color(rim), color(_ink), 0.38)!,
           ],
@@ -314,7 +315,7 @@ class _Studio {
     canvas.restore();
   }
 
-  void forest([int far = _teal, int near = _ink]) {
+  void forest(int far, int near) {
     poly(far, [
       0,
       38,
@@ -345,7 +346,7 @@ class _Studio {
     for (int i = 0; i < 16; i++) {
       canvas.drawPath(
         path([0, 0, -7, -75, 7, -75])..close(),
-        Paint()..color = const Color(0x20fff8d8),
+        Paint()..color = const Color(0x1cffffff),
       );
       canvas.rotate(math.pi / 8);
     }

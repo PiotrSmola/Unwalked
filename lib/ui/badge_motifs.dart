@@ -3,7 +3,7 @@ part of 'badge_art.dart';
 extension _Motifs on _Studio {
   void boot() {
     rays(50, 53);
-    forest(0x298578, 0x184250);
+    forest(0x168759, 0x12462f);
     sparkle(70, 28, 5);
     sparkle(24, 28, 3);
     canvas.save();
@@ -22,16 +22,16 @@ extension _Motifs on _Studio {
         ..quadraticBezierTo(50, 47, 70, 50)
         ..quadraticBezierTo(83, 51, 80, 66)
         ..close(),
-      0xe47a39,
+      0xf06b1c,
       3.8,
     );
     poly(_amber, [29, 35, 43, 35, 48, 50, 59, 61, 36, 60, 28, 51]);
     box(0x7d3e2e, 23, 23, 29, 11, 4, 3);
     poly(0x96432f, [24, 51, 33, 51, 43, 66, 23, 66], 2);
-    box(_ivory, 20, 62, 62, 7, 3, 2.4);
+    box(_white, 20, 62, 62, 7, 3, 2.4);
     for (final (x, y) in [(47.0, 39.0), (51.0, 46.0), (58.0, 52.0)]) {
       line(_ink, 6, [x - 4, y + 1, x + 4, y - 2]);
-      line(_ivory, 3, [x - 4, y + 1, x + 4, y - 2]);
+      line(_white, 3, [x - 4, y + 1, x + 4, y - 2]);
     }
     line(_gold, 2.5, [68, 54, 73, 55]);
     canvas.restore();
@@ -39,13 +39,13 @@ extension _Motifs on _Studio {
 
   void signs() {
     dot(_gold, 69, 37, 15);
-    forest();
+    forest(0x168360, 0x10392c);
     box(0xc38347, 45, 17, 10, 63, 3, 3);
     line(_gold, 2, [48, 21, 48, 71]);
     poly(_cherry, [22, 26, 68, 26, 79, 36, 68, 46, 22, 46], 3);
     poly(_amber, [19, 57, 30, 47, 76, 47, 76, 67, 30, 67], 3);
-    line(_ivory, 3, [39, 36, 63, 36]);
-    line(_ivory, 3, [59, 32, 64, 36, 59, 40]);
+    line(_white, 3, [39, 36, 63, 36]);
+    line(_white, 3, [59, 32, 64, 36, 59, 40]);
     line(_ink, 3, [57, 57, 34, 57]);
     line(_ink, 3, [38, 53, 33, 57, 38, 61]);
     dot(_ink, 29, 36, 2);
@@ -56,12 +56,12 @@ extension _Motifs on _Studio {
   void summit() {
     rays(50, 55);
     dot(_gold, 61, 48, 22);
-    poly(0x855276, [0, 68, 23, 44, 44, 69, 76, 39, 100, 65, 100, 100, 0, 100]);
+    poly(0xa94763, [0, 68, 23, 44, 44, 69, 76, 39, 100, 65, 100, 100, 0, 100]);
     line(_ink, 3, [47, 41, 47, 14]);
     poly(_cherry, [48, 15, 71, 22, 48, 30], 2.5);
-    poly(_navy, [0, 94, 47, 34, 100, 95, 100, 100, 0, 100], 3);
-    poly(0x437a9a, [47, 36, 28, 84, 11, 84]);
-    poly(_ivory, [26, 63, 47, 36, 70, 63, 53, 55, 47, 62, 41, 52]);
+    poly(0x3c365c, [0, 94, 47, 34, 100, 95, 100, 100, 0, 100], 3);
+    poly(0x5966ab, [47, 36, 28, 84, 11, 84]);
+    poly(_white, [26, 63, 47, 36, 70, 63, 53, 55, 47, 62, 41, 52]);
     poly(_ink, [0, 73, 33, 71, 53, 76, 100, 63, 100, 100, 0, 100]);
     shape(
       Path()
@@ -83,7 +83,7 @@ extension _Motifs on _Studio {
     line(_ink, 7, [74, 23, 81, 31]);
     line(_gold, 3, [74, 23, 81, 31]);
     dot(_ice, 50, 54, 32, 3.5);
-    dot(_navy, 50, 54, 26, 2);
+    dot(0x152652, 50, 54, 26, 2);
     shape(
       Path()
         ..moveTo(50, 54)
@@ -99,7 +99,7 @@ extension _Motifs on _Studio {
     );
     for (int i = 0; i < 12; i++) {
       final a = math.pi * i / 6;
-      line(_ivory, 2, [
+      line(_white, 2, [
         50 + math.cos(a) * 20,
         54 + math.sin(a) * 20,
         50 + math.cos(a) * 23,
@@ -108,14 +108,14 @@ extension _Motifs on _Studio {
     }
     line(_ink, 5, [45, 60, 61, 38]);
     line(_cherry, 2.5, [45, 60, 61, 38]);
-    dot(_ivory, 50, 54, 5, 2);
+    dot(_white, 50, 54, 5, 2);
     sparkle(16, 30, 4);
   }
 
   void sunrise() {
     rays(50, 56);
     dot(_gold, 50, 55, 29);
-    dot(_ivory, 50, 55, 22);
+    dot(_white, 50, 55, 22);
     poly(0xc75c4d, [
       0,
       35,
@@ -134,8 +134,8 @@ extension _Motifs on _Studio {
       0,
       100,
     ]);
-    poly(_navy, [0, 57, 35, 66, 61, 65, 100, 54, 100, 100, 0, 100]);
-    box(0x248291, 0, 66, 100, 32);
+    poly(0x71354d, [0, 57, 35, 66, 61, 65, 100, 54, 100, 100, 0, 100]);
+    box(0x068fb9, 0, 66, 100, 32);
     line(_gold, 3, [31, 67, 69, 67]);
     line(_gold, 3, [38, 73, 57, 73]);
     line(_gold, 2.5, [48, 79, 61, 79]);
@@ -159,19 +159,19 @@ extension _Motifs on _Studio {
 
   void owl() {
     dot(_gold, 36, 33, 15);
-    dot(0x3e3972, 43, 29, 14);
+    dot(0x48248c, 43, 29, 14);
     sparkle(63, 23, 4);
     sparkle(76, 37, 3);
     sparkle(22, 53, 4);
     line(0x462e40, 6, [15, 77, 40, 74, 86, 69]);
-    dot(0x9961a0, 51, 57, 23, 3);
+    dot(0xa754cc, 51, 57, 23, 3);
     dot(0xf6b078, 51, 61, 15, 2);
-    poly(0x9b69b4, [28, 47, 28, 29, 44, 38, 58, 38, 74, 29, 74, 47, 51, 58], 3);
+    poly(0xb373e6, [28, 47, 28, 29, 44, 38, 58, 38, 74, 29, 74, 47, 51, 58], 3);
     for (final x in [40.0, 62.0]) {
-      dot(_ivory, x, 47, 12, 2.5);
+      dot(_white, x, 47, 12, 2.5);
       dot(_gold, x, 47, 8);
       dot(_ink, x, 47, 6);
-      dot(_ivory, x - 2, 45, 2);
+      dot(_white, x - 2, 45, 2);
       line(_amber, 4, [x, 72, x + 1, 76]);
     }
     poly(_amber, [45, 53, 57, 53, 51, 61], 2);
@@ -179,14 +179,14 @@ extension _Motifs on _Studio {
   }
 
   void camp() {
-    dot(_ivory, 64, 28, 10);
-    forest(0x234e60);
+    dot(_white, 64, 28, 10);
+    forest(0x233d72, 0x12162e);
     sparkle(30, 26, 3);
     sparkle(48, 17, 3);
     sparkle(80, 40, 3);
     fir(23, 65, 28);
     poly(_amber, [18, 71, 44, 34, 68, 34, 87, 68, 57, 74], 3);
-    poly(0xf08840, [43, 35, 67, 35, 85, 67, 59, 72]);
+    poly(0xff7125, [43, 35, 67, 35, 85, 67, 59, 72]);
     line(_gold, 3, [52, 40, 65, 66]);
     poly(_gold, [17, 71, 44, 34, 61, 74], 3);
     poly(_ink, [30, 71, 44, 49, 50, 72]);
@@ -196,13 +196,13 @@ extension _Motifs on _Studio {
 
   void calendar() {
     rays(50, 53);
-    forest();
+    forest(0x198c48, 0x113d2c);
     canvas.save();
     canvas.translate(50, 50);
     canvas.rotate(-0.09);
     canvas.translate(-50, -50);
     box(_ice, 22, 25, 56, 53, 6, 3);
-    box(_ivory, 22, 24, 56, 50, 6, 3);
+    box(_white, 22, 24, 56, 50, 6, 3);
     box(_cherry, 22, 24, 56, 17, 5, 3);
     for (final x in [35.0, 65.0]) {
       box(_gold, x - 3, 18, 6, 13, 3, 2.4);
@@ -220,7 +220,7 @@ extension _Motifs on _Studio {
   }
 
   void pack() {
-    forest(0x235673);
+    forest(0x226089, 0x143d43);
     dot(_gold, 71, 29, 12);
     sparkle(22, 36, 3);
     box(_mint, 41, 14, 18, 15, 5, 3);
@@ -234,31 +234,31 @@ extension _Motifs on _Studio {
     dot(_mint, 71, 28, 2);
     for (final x in [36.0, 64.0]) {
       box(0x704638, x - 3, 20, 6, 34, 2, 2);
-      box(_ivory, x - 4, 44, 8, 8, 2, 2);
+      box(_white, x - 4, 44, 8, 8, 2, 2);
     }
     box(_amber, 35, 57, 30, 18, 4, 2.5);
     line(_ink, 2, [36, 63, 64, 63]);
     line(_ink, 2, [57, 63, 57, 68]);
-    poly(_ivory, [45, 42, 50, 37, 55, 42, 50, 47], 1.6);
+    poly(_white, [45, 42, 50, 37, 55, 42, 50, 47], 1.6);
   }
 
   void lodge() {
     dot(_gold, 36, 37, 16);
     sparkle(60, 22, 3);
     sparkle(19, 38, 3);
-    forest(0x6a587b);
+    forest(0x784c78, 0x2d1d37);
     box(_cherry, 59, 27, 9, 24, 1, 3);
-    box(0xb95235, 27, 50, 46, 25, 2, 3);
-    poly(0xd86b37, [27, 53, 50, 31, 73, 53], 2);
+    box(0xc83d17, 27, 50, 46, 25, 2, 3);
+    poly(0xf26120, [27, 53, 50, 31, 73, 53], 2);
     for (final y in [55.0, 62.0, 69.0]) {
       line(0xff9b58, 2.5, [30, y, 70, y]);
     }
-    box(_navy, 44, 54, 13, 21, 2, 2.5);
+    box(0x5c3129, 44, 54, 13, 21, 2, 2.5);
     dot(_gold, 53, 65, 1.3);
     for (final x in [31.0, 60.0]) {
       box(_gold, x, 55, 9, 11, 1, 2);
     }
-    poly(_ivory, [19, 51, 50, 24, 81, 51, 76, 57, 50, 36, 24, 57], 3);
+    poly(_white, [19, 51, 50, 24, 81, 51, 76, 57, 50, 36, 24, 57], 3);
     dot(_amber, 50, 46, 4, 2);
     fir(21, 78, 27);
     fir(78, 79, 31);
@@ -269,7 +269,7 @@ extension _Motifs on _Studio {
   void compass() {
     rays(50, 50);
     dot(_gold, 50, 50, 36, 3.5);
-    dot(0x173b57, 50, 50, 30, 2.5);
+    dot(0x102855, 50, 50, 30, 2.5);
     for (int i = 0; i < 16; i++) {
       final a = math.pi * i / 8;
       final r = i % 4 == 0 ? 20.0 : 25.0;
@@ -281,7 +281,7 @@ extension _Motifs on _Studio {
       ]);
     }
     poly(_mint, [27, 34, 54, 41, 73, 66, 46, 59], 2.5);
-    poly(_ivory, [33, 73, 40, 44, 67, 27, 60, 56], 3);
+    poly(_white, [33, 73, 40, 44, 67, 27, 60, 56], 3);
     poly(_cherry, [40, 44, 67, 27, 60, 56], 2);
     poly(0xf78053, [40, 44, 67, 27, 50, 50]);
     dot(_gold, 50, 50, 5, 2.5);
@@ -291,9 +291,9 @@ extension _Motifs on _Studio {
 
   void bridge() {
     dot(_gold, 50, 43, 20);
-    dot(_ivory, 50, 43, 15);
-    poly(_navy, [0, 43, 34, 63, 72, 56, 100, 35, 100, 100, 0, 100]);
-    box(0x15748b, 0, 66, 100, 32);
+    dot(_white, 50, 43, 15);
+    poly(0x29496c, [0, 43, 34, 63, 72, 56, 100, 35, 100, 100, 0, 100]);
+    box(0x007ed9, 0, 66, 100, 32);
     for (final x in [20.0, 34.0, 52.0, 69.0]) {
       line(_ice, 2, [x, 74, x + 9, 74]);
       line(_teal, 3, [x - 4, 79, x + 3, 79]);
@@ -311,7 +311,7 @@ extension _Motifs on _Studio {
     outline(cable, _cherry, 2.5);
     for (final x in [29.0, 71.0]) {
       box(_cherry, x - 4, 22, 8, 48, 1, 2.5);
-      box(_ivory, x - 5, 21, 10, 6, 1, 2);
+      box(_white, x - 5, 21, 10, 6, 1, 2);
       line(_amber, 1.6, [x - 1, 31, x - 1, 55]);
     }
     box(_cherry, 0, 57, 100, 8, 0, 3);
@@ -326,20 +326,20 @@ extension _Motifs on _Studio {
       canvas.translate(50, 50);
       canvas.scale(direction, 1);
       canvas.translate(-50, -50);
-      poly(_ivory, [39, 40, 12, 24, 19, 50, 28, 63, 42, 66], 3);
+      poly(_white, [39, 40, 12, 24, 19, 50, 28, 63, 42, 66], 3);
       line(_ink, 2.5, [15, 35, 33, 45]);
       line(_ink, 2.5, [18, 45, 33, 53]);
       canvas.restore();
     }
     dot(_amber, 50, 50, 29, 3.5);
-    dot(0x8c3541, 50, 50, 23, 2);
-    line(_ivory, 4, [31, 45, 36, 41, 36, 58]);
-    line(_ivory, 3, [32, 58, 40, 58]);
+    dot(0xb20c2a, 50, 50, 23, 2);
+    line(_white, 4, [31, 45, 36, 41, 36, 58]);
+    line(_white, 3, [32, 58, 40, 58]);
     for (final x in [44.0, 57.0]) {
-      box(_ivory, x, 39, 11, 21, 5);
-      box(0x8c3541, x + 4, 43, 3, 13, 1.5);
+      box(_white, x, 39, 11, 21, 5);
+      box(0xb20c2a, x + 4, 43, 3, 13, 1.5);
     }
-    sparkle(50, 18, 6, _ivory);
+    sparkle(50, 18, 6, _white);
     sparkle(50, 67, 3, _gold);
   }
 
@@ -369,18 +369,18 @@ extension _Motifs on _Studio {
     );
     poly(_amber, [33, 73, 36, 66, 50, 59, 64, 66, 67, 73]);
     line(_amber, 2.4, [50, 45, 50, 62]);
-    line(_ivory, 3, [35, 31, 37, 37, 40, 41]);
-    line(_ivory, 2.5, [38, 60, 35, 65]);
+    line(_white, 3, [35, 31, 37, 37, 40, 41]);
+    line(_white, 2.5, [38, 60, 35, 65]);
     for (final y in [19.0, 72.0]) {
       box(_gold, 25, y, 50, 10, 4, 3);
-      line(_ivory, 2, [31, y + 3, 45, y + 3]);
+      line(_white, 2, [31, y + 3, 45, y + 3]);
     }
   }
 
   void balloon() {
-    box(_ivory, 6, 36, 31, 5, 3);
-    box(_ivory, 69, 44, 31, 6, 3);
-    forest(0x397d83, 0x203e57);
+    box(_white, 6, 36, 31, 5, 3);
+    box(_white, 69, 44, 31, 6, 3);
+    forest(0x529e57, 0x185239);
     line(_ink, 2, [43, 58, 46, 71, 54, 71, 57, 58]);
     box(_amber, 43, 69, 14, 10, 2, 2.5);
     shape(
@@ -409,7 +409,7 @@ extension _Motifs on _Studio {
         ..close(),
       _cherry,
     );
-    line(_ivory, 3, [32, 28, 34, 25, 37, 22]);
+    line(_white, 3, [32, 28, 34, 25, 37, 22]);
     box(_gold, 40, 57, 20, 6, 2, 2.4);
     sparkle(20, 54, 3);
   }
@@ -419,14 +419,14 @@ extension _Motifs on _Studio {
     sparkle(28, 24, 4);
     sparkle(74, 24, 3);
     box(_amber, 23, 29, 12, 9, 2, 2.5);
-    poly(_ivory, [32, 36, 40, 25, 60, 25, 68, 36], 3);
-    box(_ivory, 15, 34, 70, 41, 7, 3.5);
-    box(_navy, 17, 45, 66, 21);
+    poly(_white, [32, 36, 40, 25, 60, 25, 68, 36], 3);
+    box(_white, 15, 34, 70, 41, 7, 3.5);
+    box(0x393941, 17, 45, 66, 21);
     box(_amber, 68, 37, 11, 6, 2, 1.8);
     dot(_cherry, 25, 40, 2.5);
     line(_ink, 3, [19, 46, 80, 46]);
-    dot(_ivory, 50, 55, 20, 3);
-    dot(0x1b5b79, 50, 55, 15, 2.5);
+    dot(_white, 50, 55, 20, 3);
+    dot(0x2351a1, 50, 55, 15, 2.5);
     dot(_ink, 50, 55, 9);
     dot(_ice, 45, 49, 4);
     line(_mint, 2.5, [55, 66, 59, 63, 61, 59]);
@@ -437,7 +437,7 @@ extension _Motifs on _Studio {
     rays(50, 50);
     sparkle(22, 33, 3);
     sparkle(72, 28, 4);
-    poly(_ivory, [
+    poly(_white, [
       17,
       42,
       38,
@@ -472,18 +472,18 @@ extension _Motifs on _Studio {
       _cherry,
       3.5,
     );
-    dot(_ivory, 50, 32, 8, 2.5);
+    dot(_white, 50, 32, 8, 2.5);
     line(0xff9a73, 2.5, [38, 29, 41, 24, 45, 22]);
   }
 
   void binoculars() {
-    dot(_ivory, 51, 43, 22);
-    forest();
+    dot(_white, 51, 43, 22);
+    forest(0x137964, 0x123a34);
     box(_amber, 38, 42, 24, 14, 4, 3);
     for (final x in [33.0, 67.0]) {
       final k = x < 50 ? 1.0 : -1.0;
       box(_gold, x + 6 * k - 9, 24, 18, 11, 4, 3);
-      poly(_navy, [
+      poly(0x31416c, [
         x + 6 * k - 10,
         32,
         x + 6 * k + 10,
@@ -505,15 +505,15 @@ extension _Motifs on _Studio {
 
   void lighthouse() {
     dot(_gold, 68, 46, 15);
-    poly(_ivory, [44, 35, 0, 20, 0, 48, 44, 40]);
-    poly(_ivory, [55, 35, 100, 20, 100, 48, 55, 40]);
-    box(0x266781, 0, 62, 100, 38);
+    poly(_white, [44, 35, 0, 20, 0, 48, 44, 40]);
+    poly(_white, [55, 35, 100, 20, 100, 48, 55, 40]);
+    box(0x144fa6, 0, 62, 100, 38);
     for (final y in [68.0, 75.0, 82.0]) {
       line(_ice, 2, [14, y, 28, y, 32, y - 2]);
       line(_mint, 2, [67, y - 1, 70, y, 89, y]);
     }
     poly(_ink, [10, 88, 34, 70, 55, 67, 72, 77, 89, 92, 50, 100]);
-    poly(_ivory, [42, 40, 57, 40, 62, 76, 36, 76], 3);
+    poly(_white, [42, 40, 57, 40, 62, 76, 36, 76], 3);
     poly(_cherry, [42, 47, 56, 42, 57, 51, 40, 57]);
     poly(_cherry, [40, 63, 58, 56, 59, 66, 38, 73]);
     line(_ink, 3, [50, 16, 50, 26]);
@@ -525,8 +525,8 @@ extension _Motifs on _Studio {
 
   void earth() {
     rays(50, 48);
-    dot(0x3e9fd6, 50, 48, 29, 3.5);
-    dot(0x63c7e4, 46, 44, 24);
+    dot(0x1175e5, 50, 48, 29, 3.5);
+    dot(0x42c3ff, 46, 44, 24);
     poly(_mint, [
       24,
       43,

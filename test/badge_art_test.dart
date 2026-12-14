@@ -9,7 +9,7 @@ import 'package:unwalked/domain/achievements.dart';
 import 'package:unwalked/ui/badge_art.dart';
 
 void main() {
-  testWidgets('Each achievement has its own illustration', (tester) async {
+  testWidgets('Badges are distinct with neutral accents', (tester) async {
     const gallery = Key('gallery');
     await tester.pumpWidget(
       Directionality(
@@ -44,11 +44,32 @@ void main() {
     );
     expect(art, findsNWidgets(20));
     await tester.runAsync(() async {
-      for (final part in tester.renderObjectList<RenderRepaintBoundary>(art)) {
+      final parts = tester.renderObjectList<RenderRepaintBoundary>(art);
+      for (final (index, part) in parts.indexed) {
         final image = await part.toImage();
-        final bytes = await image.toByteData();
-        hashes.add(sha256.convert(bytes!.buffer.asUint8List()).toString());
+        final bytes = (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
         image.dispose();
+        final rgba = bytes.buffer.asUint8List(
+          bytes.offsetInBytes,
+          bytes.lengthInBytes,
+        );
+        hashes.add(sha256.convert(rgba).toString());
+        var charcoal = false;
+        var white = false;
+        for (var i = 0; i < rgba.length; i += 4) {
+          final r = rgba[i];
+          if (rgba[i + 3] != 255 || r != rgba[i + 1] || r != rgba[i + 2]) {
+            continue;
+          }
+          if (r <= 35) charcoal = true;
+          if (r >= 250) white = true;
+          if (charcoal && white) break;
+        }
+        final name = Achievement.values[index].name;
+        expect(charcoal, isTrue, reason: '$name needs a neutral dark outline');
+        expect(white, isTrue, reason: '$name needs a neutral white highlight');
       }
       if (const bool.fromEnvironment('EXPORT_BADGES')) {
         final boundary = tester.renderObject<RenderRepaintBoundary>(
