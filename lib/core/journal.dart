@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 
+import '../domain/achievements.dart';
 import '../domain/graph.dart';
 import 'database.dart';
 
@@ -39,6 +40,19 @@ class Progress {
   final gains = <String, int>{};
   final history = <Entry>[];
   int get covered => graph.length(known);
+  late final achievements = Achievements(
+    history.map(
+      (e) => (
+        start: e.date,
+        durationMs: e.walk.duration,
+        distanceMm: e.walk.distance,
+        newMm: gains[e.walk.id]!,
+      ),
+    ),
+    covered: covered,
+    total: graph.total,
+  );
+
   int week(DateTime now) {
     final monday = DateTime(now.year, now.month, now.day - now.weekday + 1);
     final next = DateTime(monday.year, monday.month, monday.day + 7);
@@ -57,6 +71,9 @@ class Journal {
   Set<String> closed(Graph g) => {
     ...(jsonDecode(prefs['closed.${g.key}'] ?? '[]') as List).cast<String>(),
   };
+
+  List<Achievement> pins(Progress progress) =>
+      progress.achievements.pins(prefs['pins.${progress.graph.key}']);
 
   String backup() {
     final body = {
@@ -107,6 +124,10 @@ class Journal {
       }
       final prefs = Map<String, String>.from(data['settings']);
       for (final MapEntry(:key, :value) in prefs.entries) {
+        if (key.startsWith('pins.') && legal(key.substring(5))) {
+          Achievements.parsePins(value);
+          continue;
+        }
         final ok = switch (key) {
           'locale' => ['system', 'pl', 'en'].contains(value),
           'theme' => ['system', 'light', 'dark'].contains(value),
@@ -134,31 +155,50 @@ class Repository {
   Repository(this.db);
   final WalkDatabase db;
 
-  Stream<Journal> watch() {
-    return db
-        .customSelect(
-          '''
+  Selectable<QueryRow> _history() => db.customSelect(
+    '''
       SELECT w.*, s.edge FROM walks w LEFT JOIN steps s ON w.id = s.walk
       ORDER BY w.start, w.id, s.sequence
     ''',
-          readsFrom: {db.walks, db.steps, db.preferences},
-        )
-        .watch()
-        .asyncMap((rows) async {
-          final walks = <String, Walk>{}, steps = <String, List<String>>{};
-          for (final row in rows) {
-            final id = row.read<String>('id');
-            walks.putIfAbsent(id, () => db.walks.map(row.data));
-            final edge = row.readNullable<String>('edge');
-            if (edge != null) (steps[id] ??= []).add(edge);
-          }
-          final prefs = await db.select(db.preferences).get();
-          return Journal(
-            [for (final w in walks.values) Entry(w, steps[w.id] ?? [])],
-            {for (final p in prefs) p.name: p.value},
-          );
-        });
+    readsFrom: {db.walks, db.steps, db.preferences},
+  );
+
+  Stream<Journal> watch() => _history().watch().asyncMap(_read);
+
+  Future<Journal> _read(List<QueryRow> rows) async {
+    final walks = <String, Walk>{}, steps = <String, List<String>>{};
+    for (final row in rows) {
+      final id = row.read<String>('id');
+      walks.putIfAbsent(id, () => db.walks.map(row.data));
+      final edge = row.readNullable<String>('edge');
+      if (edge != null) (steps[id] ??= []).add(edge);
+    }
+    final prefs = await db.select(db.preferences).get();
+    return Journal(
+      [for (final w in walks.values) Entry(w, steps[w.id] ?? [])],
+      {for (final p in prefs) p.name: p.value},
+    );
   }
+
+  Future<void> changePin(
+    Graph graph,
+    Achievement badge, {
+    bool unpin = false,
+    Achievement? replace,
+  }) => db.transaction(() async {
+    final journal = await _read(await _history().get());
+    final awards = Progress(graph, journal.records).achievements;
+    final key = 'pins.${graph.key}';
+    await set(
+      key,
+      awards.changePins(
+        journal.prefs[key],
+        badge,
+        unpin: unpin,
+        replace: replace,
+      ),
+    );
+  });
 
   Future<bool> contains(String id) async =>
       await (db.select(
