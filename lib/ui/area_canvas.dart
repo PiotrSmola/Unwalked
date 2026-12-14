@@ -212,9 +212,13 @@ class _AreaCanvasState extends State<AreaCanvas> {
 class _Frame {
   _Frame(AreaCanvas map, Size size) {
     final g = map.graph;
-    final points = g.isDemo || map.route.isEmpty
+    final route = g.isDemo || map.route.isEmpty
         ? g.nodes.values
         : map.route.expand((id) => g.edges[id]!.points);
+    // Keep an on-map GPS fix in view even after leaving the planned loop.
+    final points = map.position == null
+        ? route
+        : route.followedBy([map.position!]);
     final xs = points.map((p) => p.x), ys = points.map((p) => p.y);
     final left = xs.reduce(math.min),
         top = ys.reduce(math.min),
