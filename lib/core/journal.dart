@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../domain/achievements.dart';
 import '../domain/graph.dart';
+import '../domain/exploration.dart';
 import 'database.dart';
 
 class Entry {
@@ -52,6 +53,32 @@ class Progress {
     covered: covered,
     total: graph.total,
   );
+
+  late final explorer = Explorer(
+    discovered: covered - graph.length(graph.initial),
+    walked: history.fold(0, (total, e) => total + e.walk.distance),
+  );
+
+  Footprint at(int walks) =>
+      Footprint(graph, history.take(walks).map((e) => e.path));
+
+  WalkReport report(DateTime period, {required bool annual}) {
+    final report = WalkReport();
+    for (final e in history) {
+      final d = e.date;
+      if (d.year != period.year || (!annual && d.month != period.month)) {
+        continue;
+      }
+      report.add(
+        d,
+        e.walk.distance,
+        e.walk.duration,
+        gains[e.walk.id]!,
+        annual: annual,
+      );
+    }
+    return report;
+  }
 
   int week(DateTime now) {
     final monday = DateTime(now.year, now.month, now.day - now.weekday + 1);

@@ -4,6 +4,7 @@ import '../domain/graph.dart';
 import '../core/journal.dart';
 import 'style.dart';
 import 'area_canvas.dart';
+import 'insights.dart';
 import 'badge_gallery.dart';
 import 'settings.dart' show showSources;
 
@@ -86,7 +87,38 @@ class History extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(t.history, style: type(27, weight: FontWeight.w800)),
+        spread([
+          Text(t.history, style: type(27, weight: FontWeight.w800)),
+          TextButton.icon(
+            onPressed: () => Navigator.push(
+              c,
+              MaterialPageRoute(builder: (_) => Reports(progress)),
+            ),
+            icon: const Icon(Icons.bar_chart_rounded),
+            label: Text(t.reports),
+          ),
+        ]),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final heat in [false, true])
+              ActionChip(
+                avatar: Icon(
+                  heat
+                      ? Icons.local_fire_department_outlined
+                      : Icons.timelapse_rounded,
+                  size: 19,
+                ),
+                label: Text(heat ? t.heat : t.timeline),
+                onPressed: () => Navigator.push(
+                  c,
+                  MaterialPageRoute(
+                    builder: (_) => MapViews(progress, heat: heat),
+                  ),
+                ),
+              ),
+          ],
+        ),
         gap(),
         if (entries.isEmpty) ...[
           gap(35),
@@ -166,11 +198,46 @@ class Discoveries extends StatelessWidget {
     final c = context, t = c.t, g = progress.graph;
     final goal = int.parse(log.prefs['goal'] ?? '300'),
         week = progress.week(DateTime.now());
-    final covered = progress.covered;
+    final covered = progress.covered, level = progress.explorer;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(t.discoveries, style: type(27, weight: FontWeight.w800)),
+        gap(14),
+        InkWell(
+          onTap: () => sheet(c, [
+            Text('${t.explorer} ${level.level}', style: type(22)),
+            gap(),
+            Text(t.levelHint),
+            gap(),
+            spread([
+              Stat(t.xpNew, '${level.discoveryXp}'),
+              Stat(t.xpWalk, '${level.walkingXp}'),
+            ]),
+            gap(),
+            Stat(t.nextLevel, '${level.next - level.xp} XP'),
+            gap(),
+            bar(c, level.fraction),
+          ]),
+          borderRadius: BorderRadius.circular(20),
+          child: Panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                spread([
+                  Text('${t.explorer} ${level.level}', style: type(18)),
+                  Text(
+                    '${level.xp} / ${level.next} XP',
+                    style: type(14, color: c.warm),
+                  ),
+                  Icon(Icons.info_outline, size: 18, color: c.mute),
+                ]),
+                gap(10),
+                bar(c, level.fraction),
+              ],
+            ),
+          ),
+        ),
         gap(),
         Container(
           decoration: BoxDecoration(

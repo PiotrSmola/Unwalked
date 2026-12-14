@@ -33,16 +33,16 @@ void showSources(BuildContext c) {
       onTap: () => open('https://opendatacommons.org/licenses/odbl/1-0/'),
     ),
     ListTile(
-      title: const Text('Geofabrik · Podkarpackie'),
+      title: const Text('Geofabrik · Polska'),
       trailing: const Icon(Icons.open_in_new),
       onTap: () =>
-          open('https://download.geofabrik.de/europe/poland/podkarpackie.html'),
+          open('https://download.geofabrik.de/europe/poland.html'),
     ),
     ListTile(
       title: Text(t.database),
       trailing: const Icon(Icons.open_in_new),
       onTap: () => open(
-        'https://github.com/PiotrSmola/Unwalked/tree/main/assets/rzeszow',
+        'https://github.com/PiotrSmola/Unwalked/tree/main/assets',
       ),
     ),
   ]);
@@ -172,7 +172,7 @@ class Settings extends ConsumerWidget {
               onTap: () => showLicensePage(
                 context: c,
                 applicationName: 'Unwalked',
-                applicationVersion: '0.1.0-beta.3',
+                applicationVersion: '0.1.0-beta.4',
               ),
             ),
           ],

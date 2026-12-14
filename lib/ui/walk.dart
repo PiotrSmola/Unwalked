@@ -121,13 +121,14 @@ extension _Walk on _HomeState {
       if (save) {
         final entry = draft!;
         final previous = progress.achievements.earned;
-        final after = Progress(graph, [...progress.history, entry]);
+        final after = Progress(graph, [...widget.log.records, entry]);
         added = after.achievements.earned.difference(previous).length;
         await widget.repo.save(entry);
       }
       if (!graph.isDemo || broken) await walkChannel.invokeMethod('discard');
       update(() {
         draft = null;
+        returning = null;
         live = {};
         previewStart = null;
         broken = false;
@@ -147,6 +148,36 @@ extension _Walk on _HomeState {
       if (mounted) message(t.error);
     } finally {
       update(() => busy = false);
+    }
+  }
+
+  Future<void> _navigateBack() async {
+    if (calculatingReturn || !recording) return;
+    update(() => calculatingReturn = true);
+    try {
+      final data = await walkChannel.invokeMapMethod('snapshot');
+      if (!mounted || data == null || !recording || data['area'] != graph.key) {
+        return;
+      }
+      final trip = await compute(returnTrip, (
+        graph: graph,
+        data: data,
+        known: progress.known,
+        closed: closed,
+      ));
+      if (!mounted || live['state'] != 'recording' || live['id'] != data['id']) {
+        return;
+      }
+      update(() => returning = trip == null || trip.path.isEmpty ? null : trip);
+      if (trip == null) {
+        message(t.backFail);
+      } else if (trip.path.isEmpty) {
+        message(t.atStart);
+      }
+    } catch (_) {
+      if (mounted && recording) message(t.backFail);
+    } finally {
+      update(() => calculatingReturn = false);
     }
   }
 
@@ -283,15 +314,54 @@ extension _Walk on _HomeState {
             label: Text(t.stop),
           ),
           gap(),
+          if (returning case final trip?) ...[
+            spread([
+              Stat(t.backHome, c.distance(graph.length(trip.path))),
+              Stat(t.added, '+${c.distance(trip.fresh)}', color: c.warm),
+            ]),
+            gap(5),
+            Text(
+              '${t.backOverlap} · ${c.distance(trip.retraced)}',
+              style: type(14, color: c.mute),
+            ),
+            gap(10),
+          ],
           AreaCanvas(
             graph: graph,
             known: progress.known,
-            route: selected,
-            start: start,
+            route: returning?.path ?? selected,
+            start: returning == null ? start : null,
+            destination: returning?.destination,
             position: pos,
             onSources: sources,
           ),
-          if (nearest != null && !outside && (live['accuracy'] as num) <= 20)
+          gap(12),
+          OutlinedButton.icon(
+            onPressed:
+                paused ||
+                    pos == null ||
+                    outside ||
+                    (live['accuracy'] as num) > 20 ||
+                    calculatingReturn
+                ? null
+                : _navigateBack,
+            icon: const Icon(Icons.turn_left_rounded),
+            label: Text(returning == null ? t.backHome : t.recalculate),
+          ),
+          if (calculatingReturn) const LinearProgressIndicator(),
+          gap(8),
+          Text(
+            t.backHint,
+            style: type(13, color: c.mute, weight: FontWeight.w500),
+          ),
+          if (returning != null)
+            TextButton(
+              onPressed: () => update(() => returning = null),
+              child: Text(t.exitBack),
+            )
+          else if (nearest != null &&
+              !outside &&
+              (live['accuracy'] as num) <= 20)
             TextButton.icon(
               onPressed: () {
                 update(() {

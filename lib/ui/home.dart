@@ -12,6 +12,7 @@ import '../core/device.dart';
 import '../l10n/strings.dart';
 import 'style.dart';
 import 'area_canvas.dart';
+import 'insights.dart';
 import 'badge_gallery.dart';
 import 'stats.dart';
 import 'settings.dart';
@@ -39,9 +40,13 @@ typedef _Request = ({
   int metres,
   Set<String> known,
   Set<String> closed,
+  bool fill,
 });
-List<List<String>> _search(_Request r) =>
-    plan(r.g, r.start, r.metres, r.known, r.closed);
+List<List<String>> _search(_Request r) {
+  if (!r.fill) return plan(r.g, r.start, r.metres, r.known, r.closed);
+  final gaps = closeGaps(r.g, r.start, r.metres, r.known, r.closed);
+  return [if (gaps.isNotEmpty) gaps];
+}
 
 class _HomeState extends State<Home> {
   late Graph graph;
@@ -49,6 +54,8 @@ class _HomeState extends State<Home> {
   late String start;
   late Set<String> closed;
   int tab = 0, metres = 2000, choice = 0, request = 0;
+  bool fill = false, calculatingReturn = false;
+  ReturnTrip? returning;
   bool searching = false, busy = false, broken = false;
   List<List<String>> routes = [];
   List<String> get selected => routes.isEmpty ? const [] : routes[choice];
@@ -103,6 +110,8 @@ class _HomeState extends State<Home> {
 
   void _load(Graph g) {
     graph = g;
+    fill = false;
+    returning = null;
     progress = Progress(graph, widget.log.records);
     start = g.start;
     closed = widget.log.closed(g);
@@ -120,6 +129,7 @@ class _HomeState extends State<Home> {
       metres: metres,
       known: progress.known,
       closed: closed,
+      fill: fill,
     );
     searching = !graph.isDemo;
     if (!searching) {
@@ -355,6 +365,19 @@ class _HomeState extends State<Home> {
                                     child: Text(
                                       t.example,
                                       style: type(11, color: c.green),
+                                    ),
+                                  ),
+                                ],
+                                if (tab == 0) ...[
+                                  const Spacer(),
+                                  IconButton(
+                                    tooltip: t.layers,
+                                    icon: const Icon(Icons.layers_outlined),
+                                    onPressed: () => Navigator.push(
+                                      c,
+                                      MaterialPageRoute(
+                                        builder: (_) => MapViews(progress),
+                                      ),
                                     ),
                                   ),
                                 ],

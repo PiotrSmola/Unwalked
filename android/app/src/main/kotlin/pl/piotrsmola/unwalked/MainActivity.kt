@@ -35,6 +35,12 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "directory" -> result.success(noBackupFilesDir.path)
                     "status" -> result.success(WalkService.live?.status() ?: journal.read(false))
+                    "snapshot" -> {
+                        check(WalkService.live != null)
+                        background(result) {
+                            journal.read(true) + ("now" to android.os.SystemClock.elapsedRealtime())
+                        }
+                    }
                     "recover" -> {
                         check(WalkService.live == null)
                         background(result) { journal.read(true) }
