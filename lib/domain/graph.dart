@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
+import 'city.dart';
+
 typedef XY = Point<double>;
 typedef Layer = ({String kind, List<XY> points});
 typedef Snap = ({double distance, double along, XY point, XY tangent});
@@ -58,7 +60,13 @@ class Edge {
   }
 }
 
-class Graph {
+abstract interface class Area {
+  String get key;
+  int get bytes;
+  bool get isDemo;
+}
+
+class Graph implements Area {
   Graph({
     required this.key,
     required this.start,
@@ -82,14 +90,18 @@ class Graph {
     require(initial.every(edges.containsKey));
   }
 
-  final String key, start;
+  @override
+  final String key;
+  final String start;
   final Map<String, XY> nodes;
   final Map<String, Edge> edges;
   final Map<String, List<String>> examples;
   final List<Layer> layers;
   final Set<String> initial;
   final XY origin;
+  @override
   final int bytes;
+  @override
   bool get isDemo => key == 'demo@1';
   late final int total = length(edges.keys);
   late final _localIds = {
@@ -172,7 +184,7 @@ class Graph {
     final m = jsonDecode(metadata);
     require(
       m['schema'] == 1 &&
-          m['id'] == 'rzeszow' &&
+          City.forKey('${m['id']}@${m['revision']}') != null &&
           m['units'] == 'mm' &&
           m['coordinates'] == 'local-m' &&
           m['revision'] == '${m['date']}-1' &&

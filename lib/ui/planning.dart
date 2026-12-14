@@ -110,8 +110,12 @@ extension _Planning on _HomeState {
             child: Text(t.cancel),
           ),
         ] else if (routes.isEmpty) ...[
-          Panel(child: Text(fill ? t.noGaps : t.noRoute)),
-          TextButton(onPressed: _distance, child: Text(t.plan)),
+          if (fill && covered == graph.total)
+            Panel(child: Text(t.finishedMap))
+          else ...[
+            Panel(child: Text(fill ? t.noGaps : t.noRoute)),
+            TextButton(onPressed: _distance, child: Text(t.plan)),
+          ],
         ] else ...[
           if (c.large || MediaQuery.sizeOf(c).width < 340)
             for (int i = 0; i < routes.length; i++)

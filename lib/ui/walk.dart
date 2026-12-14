@@ -48,11 +48,14 @@ extension _Walk on _HomeState {
     final state = data['state'];
     update(() {
       live = data;
-      if (data['area'] != null && graph.key != data['area']) {
-        _load(lookup(data['area']));
-      }
+
       if (state == 'draft') tab = 1;
     });
+    if (data['area'] != null && graph.key != data['area'] && !loadingMap) {
+      final area = lookup(data['area']);
+      if (area.key == data['area']) await _activate(area);
+    }
+    if (!mounted) return;
     if (data['error'] == 'location') message(t.locationError);
     if (data['error'] == 'storage') message(t.error);
     if (state == 'draft') await _recover(stopped: true);
@@ -85,8 +88,9 @@ extension _Walk on _HomeState {
         return;
       }
       if (!mounted) return;
-      final g = lookup(state['area']);
-      if (g.key != state['area']) throw const FormatException();
+      final area = lookup(state['area']);
+      if (area.key != state['area']) throw const FormatException();
+      final g = graph.key == area.key ? graph : await openArea(area);
       final data = await walkChannel.invokeMapMethod('recover');
       if (data == null || data['state'] != 'draft') {
         throw const FormatException();
@@ -165,7 +169,9 @@ extension _Walk on _HomeState {
         known: progress.known,
         closed: closed,
       ));
-      if (!mounted || live['state'] != 'recording' || live['id'] != data['id']) {
+      if (!mounted ||
+          live['state'] != 'recording' ||
+          live['id'] != data['id']) {
         return;
       }
       update(() => returning = trip == null || trip.path.isEmpty ? null : trip);
@@ -332,7 +338,7 @@ extension _Walk on _HomeState {
             route: returning?.path ?? selected,
             start: returning == null ? start : null,
             destination: returning?.destination,
-            position: pos,
+            position: outside ? null : pos,
             onSources: sources,
           ),
           gap(12),
@@ -426,10 +432,7 @@ extension _Walk on _HomeState {
         ),
         gap(8),
         if (graph.isDemo && widget.maps.length > 1)
-          TextButton(
-            onPressed: () => _switch(widget.maps.last),
-            child: Text(t.realMap),
-          )
+          TextButton(onPressed: area, child: Text(t.area))
         else
           TextButton(onPressed: () => go(0), child: Text(t.plan)),
       ],

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 import '../domain/graph.dart';
+import '../domain/city.dart';
 
 const pine = Color(0xff075748);
 const sun = Color(0xffffb344);
@@ -18,7 +19,9 @@ extension Design on BuildContext {
   Color get tint => dark ? const Color(0xff222f2b) : const Color(0xffe6f4eb);
   Color get warm => dark ? const Color(0xffe9ad72) : const Color(0xffa34a08);
   bool get large => MediaQuery.textScalerOf(this).scale(14) > 18;
-  String name(Graph graph) => graph.isDemo ? t.training : t.city;
+  String name(Area graph) => graph.isDemo
+      ? t.training
+      : '${City.forKey(graph.key)?.title ?? graph.key} · ${t.centre}';
   String numFmt(num n, [int decimals = 1]) => NumberFormat.decimalPatternDigits(
     locale: t.localeName,
     decimalDigits: decimals,

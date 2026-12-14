@@ -8,6 +8,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
 import 'core/database.dart';
+import 'core/atlas.dart';
 import 'core/journal.dart';
 import 'domain/graph.dart';
 import 'l10n/strings.dart';
@@ -18,24 +19,7 @@ final repository = Provider<Repository>(
   (ref) => throw StateError('No database'),
 );
 final journal = StreamProvider<Journal>((ref) => ref.watch(repository).watch());
-final catalog = FutureProvider<List<Graph>>((ref) async {
-  final sample = Graph.demo(
-    await rootBundle.loadString('assets/spacer-demo.json'),
-  );
-  try {
-    final info = await rootBundle.loadString('assets/rzeszow/manifest.json');
-    final data = await rootBundle.load('assets/rzeszow/graph.json');
-    final city = await compute(_loadCity, (
-      info,
-      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-    ));
-    return [sample, city];
-  } catch (_) {
-    return [sample];
-  }
-});
-
-Graph _loadCity((String, Uint8List) source) => Graph.city(source.$1, source.$2);
+final catalog = FutureProvider<List<Area>>((ref) => readAtlas());
 
 class Boot extends StatefulWidget {
   const Boot({super.key, required this.open});

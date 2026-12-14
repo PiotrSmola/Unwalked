@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/journal.dart';
 import '../domain/exploration.dart';
 import 'area_canvas.dart';
+import 'badge_art.dart';
+import 'badge_copy.dart';
 import 'settings.dart' show showSources;
 import 'style.dart';
 
@@ -36,8 +38,8 @@ class _MapViewsState extends State<MapViews> {
       timer = null;
     }
     setState(() {
+      view = widget.progress.seek(view, index, to);
       index = to;
-      view = widget.progress.at(to);
     });
   }
 
@@ -94,6 +96,7 @@ class _MapViewsState extends State<MapViews> {
                   heat: heat ? view.visits : null,
                   onSources: () => showSources(c),
                   onTap: (e) {
+                    if (timer != null) seek(index);
                     final first = p.first[e.id];
                     sheet(c, [
                       Text(
@@ -119,7 +122,7 @@ class _MapViewsState extends State<MapViews> {
                 gap(),
                 if (heat)
                   Wrap(
-                    spacing: 16,
+                    spacing: 10,
                     runSpacing: 6,
                     children: [
                       for (final (i, level) in heatLevels.indexed)
@@ -135,7 +138,11 @@ class _MapViewsState extends State<MapViews> {
                               ),
                             ),
                             Text(
-                              '  $level${i < 2 ? "×" : "+"}',
+                              i == 0
+                                  ? '  1×'
+                                  : i == heatLevels.length - 1
+                                  ? '  $level+'
+                                  : '  $level–${heatLevels[i + 1] - 1}',
                               style: type(13),
                             ),
                           ],
@@ -265,6 +272,8 @@ class _ReportsState extends State<Reports> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 660),
             child: ListView(
+              key: ValueKey(annual),
+              primary: false,
               padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
               children: [
                 Text(c.name(p.graph), style: type(15, color: c.mute)),
@@ -345,7 +354,11 @@ class _ReportsState extends State<Reports> {
                                     message:
                                         '$i · ${c.distance(totals.periodDistances[i] ?? 0)}',
                                     child: InkWell(
-                                      onTap: annual
+                                      onTap:
+                                          annual &&
+                                              period.year * 12 + i <=
+                                                  maxMonth &&
+                                              period.year * 12 + i >= minMonth
                                           ? () => setState(() {
                                               period = DateTime(period.year, i);
                                               annual = false;
@@ -416,6 +429,47 @@ class _ReportsState extends State<Reports> {
                       ],
                     ),
                   ),
+                  if (totals.badges.isNotEmpty) ...[
+                    gap(),
+                    Panel(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(t.reportBadges, style: type(16)),
+                          gap(9),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              for (final badge in totals.badges)
+                                Tooltip(
+                                  message: badge.copy(t).title,
+                                  child: InkWell(
+                                    onTap: () => sheet(c, [
+                                      Center(
+                                        child: TrailBadge(badge, size: 144),
+                                      ),
+                                      gap(),
+                                      Text(
+                                        badge.copy(t).title,
+                                        style: type(22),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      gap(8),
+                                      Text(
+                                        badge.copy(t).hint,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ]),
+                                    child: TrailBadge(badge, size: 54),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   if (annual) ...[
                     gap(),
                     for (final i in totals.periodDistances.keys)

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'city.dart';
+
 enum Milestone {
   walks,
   bestDiscoveryMetres,
@@ -15,6 +17,7 @@ enum Milestone {
   weeks,
   days,
   coveragePercent,
+  cityEdges,
 }
 
 /// Names are persistent identifiers in preferences and exported backups.
@@ -38,9 +41,34 @@ enum Achievement {
   quarter(Milestone.coveragePercent, 25),
   half(Milestone.coveragePercent, 50),
   threeQuarters(Milestone.coveragePercent, 75),
-  wholeMap(Milestone.coveragePercent, 100);
+  wholeMap(Milestone.coveragePercent, 100),
+  bialystok(Milestone.cityEdges, 25, City.bialystok),
+  bydgoszcz(Milestone.cityEdges, 25, City.bydgoszcz),
+  gdansk(Milestone.cityEdges, 25, City.gdansk),
+  gorzow(Milestone.cityEdges, 25, City.gorzow),
+  katowice(Milestone.cityEdges, 25, City.katowice),
+  kielce(Milestone.cityEdges, 25, City.kielce),
+  krakow(Milestone.cityEdges, 25, City.krakow),
+  lublin(Milestone.cityEdges, 25, City.lublin),
+  lodz(Milestone.cityEdges, 25, City.lodz),
+  olsztyn(Milestone.cityEdges, 25, City.olsztyn),
+  opole(Milestone.cityEdges, 25, City.opole),
+  poznan(Milestone.cityEdges, 25, City.poznan),
+  rzeszow(Milestone.cityEdges, 25, City.rzeszow),
+  szczecin(Milestone.cityEdges, 25, City.szczecin),
+  torun(Milestone.cityEdges, 25, City.torun),
+  warszawa(Milestone.cityEdges, 25, City.warszawa),
+  wroclaw(Milestone.cityEdges, 25, City.wroclaw),
+  zielonaGora(Milestone.cityEdges, 25, City.zielonaGora);
 
-  const Achievement(this.metric, this.target);
+  const Achievement(this.metric, this.target, [this.city]);
+  final City? city;
+  static final classic = values
+      .where((a) => a.city == null)
+      .toList(growable: false);
+  static final regional = values
+      .where((a) => a.city != null)
+      .toList(growable: false);
   final Milestone metric;
   final int target;
 }
@@ -57,6 +85,7 @@ class Achievements {
     Iterable<WalkSummary> walks, {
     required int covered,
     required int total,
+    this.cities = const {},
   }) {
     int count = 0, distance = 0, discovered = 0, best = 0;
     int duration = 0, longest = 0, mornings = 0, evenings = 0;
@@ -95,8 +124,12 @@ class Achievements {
     };
   }
 
+  final Map<City, int> cities;
   late final Map<Milestone, int> _values;
-  int progress(Achievement badge) => min(_values[badge.metric]!, badge.target);
+  int progress(Achievement badge) => min(
+    badge.city == null ? _values[badge.metric]! : cities[badge.city] ?? 0,
+    badge.target,
+  );
   bool has(Achievement badge) => progress(badge) == badge.target;
   late final earned = Set<Achievement>.unmodifiable(
     Achievement.values.where(has),

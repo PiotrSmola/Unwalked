@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/graph.dart';
+import '../domain/city.dart';
 import '../core/journal.dart';
 import 'style.dart';
 import 'area_canvas.dart';
@@ -20,7 +21,7 @@ class History extends StatelessWidget {
   final Progress progress;
   final Repository repo;
   final Journal log;
-  final List<Graph> maps;
+  final List<Area> maps;
   final VoidCallback openMap;
 
   void _details(BuildContext c, Entry entry, bool missing) {
@@ -184,7 +185,9 @@ class History extends StatelessWidget {
 }
 
 class Discoveries extends StatelessWidget {
+  final ValueChanged<City>? openCity;
   const Discoveries({
+    this.openCity,
     super.key,
     required this.progress,
     required this.repo,
@@ -300,7 +303,9 @@ class Discoveries extends StatelessWidget {
           Stat(t.remaining, c.distance(g.total - covered)),
         ]),
         gap(20),
-        BadgeGallery(collection: BadgeCollection(progress, repo, log)),
+        BadgeGallery(
+          collection: BadgeCollection(progress, repo, log, openCity: openCity),
+        ),
       ],
     );
   }

@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../domain/achievements.dart';
 import '../domain/graph.dart';
+import '../domain/city.dart';
 import '../domain/exploration.dart';
 import 'database.dart';
 
@@ -20,6 +21,14 @@ class Progress {
   Progress(this.graph, List<Entry> all) {
     known.addAll(graph.initial);
     for (final e in all) {
+      final city = City.forKey(e.walk.area);
+      if (city != null) {
+        final ids = _cities[city] ??= {};
+        for (final id in e.path) {
+          if (ids.length >= 25) break;
+          ids.add(id);
+        }
+      }
       if (e.walk.area != graph.key) continue;
       history.add(e);
       var gained = 0;
@@ -36,6 +45,7 @@ class Progress {
     }
   }
   final Graph graph;
+  final _cities = <City, Set<String>>{};
   final known = <String>{};
   final first = <String, DateTime>{};
   final gains = <String, int>{};
@@ -52,6 +62,7 @@ class Progress {
     ),
     covered: covered,
     total: graph.total,
+    cities: _cities.map((city, ids) => MapEntry(city, ids.length)),
   );
 
   late final explorer = Explorer(
@@ -61,6 +72,22 @@ class Progress {
 
   Footprint at(int walks) =>
       Footprint(graph, history.take(walks).map((e) => e.path));
+
+  // During playback only process the walks between the two slider positions.
+  Footprint seek(Footprint current, int from, int to) {
+    if (from == to) return current;
+    final rewind = to < from;
+    if (rewind && from - to >= to) return at(to);
+    final delta = rewind
+        ? history.getRange(to, from)
+        : history.getRange(from, to);
+    return Footprint(
+      graph,
+      delta.map((e) => e.path),
+      previous: current,
+      rewind: rewind,
+    );
+  }
 
   WalkReport report(DateTime period, {required bool annual}) {
     final report = WalkReport();
@@ -76,6 +103,17 @@ class Progress {
         gains[e.walk.id]!,
         annual: annual,
       );
+    }
+    if (report.count > 0) {
+      final firstDay = DateTime(period.year, annual ? 1 : period.month);
+      final end = annual
+          ? DateTime(period.year + 1)
+          : DateTime(period.year, period.month + 1);
+      Set<Achievement> before(DateTime limit) => Progress(
+        graph,
+        history.takeWhile((e) => e.date.isBefore(limit)).toList(),
+      ).achievements.earned;
+      report.badges.addAll(before(end).difference(before(firstDay)));
     }
     return report;
   }

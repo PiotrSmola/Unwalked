@@ -8,7 +8,6 @@
   "area": "Wybierz mapę",
   "training": "Mapa treningowa",
   "example": "Przykład",
-  "city": "Rzeszów · Centrum",
   "sample": "Fikcyjna sieć piesza",
   "covered": "Odkryto",
   "known": "Odkryte",
@@ -65,7 +64,6 @@
   "recovered": "Odzyskano szkic spaceru. Sprawdź wynik przed zapisem.",
   "privacy": "GPS działa od rozpoczęcia do zakończenia spaceru. Pauza wyłącza pomiary. Po zapisaniu zostają odcinki i statystyki, a surowy ślad jest usuwany.",
   "simInfo": "Przejdź wybraną pętlę na fikcyjnej mapie bez GPS. Historia treningów jest oddzielna.",
-  "realMap": "Przejdź do Rzeszowa",
   "outside": "Poza obszarem mapy",
   "saved": "Spacer zapisany",
   "denied": "Włącz dokładną lokalizację w uprawnieniach aplikacji. Mapa działa także bez GPS.",
@@ -197,5 +195,7 @@
   "regional": "Regionalne",
   "cityQuest": "Odkryj 25 różnych odcinków na mapie tego miasta. Postęp widać na wszystkich mapach.",
   "standard": "Klasyczne",
-  "allTime": "Cała historia"
+  "finishedMap": "Cała mapa odkryta! Możesz teraz wybrać dowolną pętlę.",
+  "openCity": "Otwórz mapę miasta",
+  "reportBadges": "Zdobyte odznaki"
 }

@@ -56,5 +56,6 @@ extension BadgeCopy on Achievement {
       hint: t.awardThreeQuartersHint,
     ),
     Achievement.wholeMap => (title: t.awardWholeMap, hint: t.awardWholeMapHint),
+    _ => (title: city!.title, hint: '${city!.motif}\n${t.cityQuest}'),
   };
 }

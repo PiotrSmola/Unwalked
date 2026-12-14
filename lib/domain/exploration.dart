@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'graph.dart';
+import 'achievements.dart';
 
 /// One point for every ten newly discovered metres, one for each 100 walked.
 /// Integer totals preserve partial kilometres across walks.
@@ -19,6 +20,7 @@ class Explorer {
 
 class WalkReport {
   int count = 0, distance = 0, gained = 0, duration = 0, longest = 0;
+  final badges = <Achievement>{};
   final days = <int>{};
   final periodDistances = <int, int>{};
 
@@ -36,15 +38,24 @@ class WalkReport {
 
 /// A snapshot counts each visit to an edge. A walk out and back counts twice.
 class Footprint {
-  Footprint(Graph graph, Iterable<Iterable<String>> paths)
-    : known = {...graph.initial} {
+  Footprint(
+    Graph graph,
+    Iterable<Iterable<String>> paths, {
+    Footprint? previous,
+    bool rewind = false,
+  }) : visits = {...?previous?.visits} {
     for (final path in paths) {
       for (final id in path) {
-        known.add(id);
-        visits[id] = (visits[id] ?? 0) + 1;
+        final count = (visits[id] ?? 0) + (rewind ? -1 : 1);
+        if (count > 0) {
+          visits[id] = count;
+        } else {
+          visits.remove(id);
+        }
       }
     }
+    known = {...graph.initial, ...visits.keys};
   }
-  final Set<String> known;
-  final visits = <String, int>{};
+  late final Set<String> known;
+  final Map<String, int> visits;
 }

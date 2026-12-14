@@ -31,8 +31,9 @@ void main() {
     final trips = [
       for (var i = 0; i < 20; i++) sample(2 * i + 1, i == 0 ? 8 : 18),
     ];
-    expect(Achievement.values, hasLength(20));
-    expect(awards(trips).earned, containsAll(Achievement.values));
+    expect(Achievement.classic, hasLength(20));
+    expect(Achievement.regional, hasLength(18));
+    expect(awards(trips).earned, containsAll(Achievement.classic));
     expect(Achievements([], covered: 0, total: 1000).earned, isEmpty);
   });
 

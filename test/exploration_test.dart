@@ -48,6 +48,22 @@ void main() {
       2,
     );
   });
+  test('Scrubbing forward and backward agrees with a full replay', () {
+    final p = Progress(g, [
+      for (int day = 1; day <= 8; day++) trip(DateTime(2026, 2, day)),
+      Entry(trip(DateTime(2026, 2, 9)).walk, ['KL', 'KL']),
+    ]);
+    var from = 0;
+    var view = p.at(from);
+    for (final to in [2, 3, 7, 9, 8, 7, 4, 0, 9, 1, 1, 5, 4]) {
+      final next = p.seek(view, from, to);
+      expect(view.visits, p.at(from).visits);
+      expect(next.visits, p.at(to).visits);
+      expect(next.known, p.at(to).known);
+      view = next;
+      from = to;
+    }
+  });
   test('Level thresholds retain partial progress', () {
     for (var i = 1; i < 200; i++) {
       final level = Explorer(
