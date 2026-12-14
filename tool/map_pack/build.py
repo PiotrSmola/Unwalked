@@ -105,6 +105,7 @@ def extract(source, bounds, start_at=None):
             context.append([kind, [[round(c, 1) for c in nodes[n]] for n in refs]])
 
     ends, edges = {}, []
+    occurrences = Counter()
     for way_id, name, refs in ways:
         start = 0
         for i in range(1, len(refs)):
@@ -116,7 +117,12 @@ def extract(source, bounds, start_at=None):
             if length(path) < 0.3:
                 continue
             # Only shared OSM node ids make real junctions, never line crossings.
+            # A single OSM way can visit the same pair of junctions twice
+            # along distinct paths. Keep the existing IDs for first visits.
             prefix = f"{way_id}:{first}:{last}"
+            occurrences[prefix] += 1
+            if occurrences[prefix] > 1:
+                prefix += f":r{occurrences[prefix]}"
             prev = first
             parts = list(split_path(path))
             for j, part in enumerate(parts):

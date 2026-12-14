@@ -16,6 +16,7 @@ Każdy pakiet obejmuje centrum miasta. Długość sieci uwzględnia wszystkie za
 | [Katowice](katowice/graph.json) | [Manifest](katowice/manifest.json) | 2,0 × 2,0 | 6970 | 124,5 |
 | [Kielce](kielce/graph.json) | [Manifest](kielce/manifest.json) | 2,0 × 2,0 | 9132 | 138,8 |
 | [Kraków](krakow/graph.json) | [Manifest](krakow/manifest.json) | 2,0 × 2,0 | 7254 | 120,5 |
+| [Lublin](lublin/graph.json) | [Manifest](lublin/manifest.json) | 2,0 × 2,0 | 5225 | 97,4 |
 | [Łódź](lodz/graph.json) | [Manifest](lodz/manifest.json) | 2,0 × 2,0 | 5967 | 108,5 |
 | [Olsztyn](olsztyn/graph.json) | [Manifest](olsztyn/manifest.json) | 2,0 × 2,0 | 6565 | 114,9 |
 | [Opole](opole/graph.json) | [Manifest](opole/manifest.json) | 2,0 × 2,0 | 4165 | 75,6 |

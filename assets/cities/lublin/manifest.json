@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "lublin",
+  "revision": "2026-12-12-1",
+  "title": "Lublin · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    22.550622,
+    51.239,
+    22.579378,
+    51.257
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/lubelskie/lubelskie-261212.osm.pbf",
+  "sourceSha256": "4ca930eebdde3edcac0b54272d0a7fd02653fc1e503e8566dd5f017327200868",
+  "sha256": "fd5f355d59dfd06bbca285166c1064da077853b597f95da58d2aceec50e31aba",
+  "bytes": 1397619,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}
