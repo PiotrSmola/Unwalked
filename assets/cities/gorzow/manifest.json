@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "gorzow",
+  "revision": "2026-12-12-1",
+  "title": "Gorzów Wielkopolski · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    15.224138,
+    52.722,
+    15.253862,
+    52.74
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-261212.osm.pbf",
+  "sourceSha256": "34625cfea884e8f7e747514b71d5e20f57c3bef0f069475f0fc6f4752c8d7d03",
+  "sha256": "bb6fb57542d6e38ea94dbda49be2ef449c72b4503ac9537a563ebf73d5be1206",
+  "bytes": 1856428,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

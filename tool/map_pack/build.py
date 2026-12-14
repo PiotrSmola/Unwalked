@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import osmium as osm
@@ -58,7 +59,7 @@ def split_path(points):
         yield part
 
 
-def extract(source, bounds):
+def extract(source, bounds, start_at=None):
     west, south, east, north = bounds
     lat, lon = (south + north) / 2, (west + east) / 2
     nodes, blocked = {}, set()
@@ -126,7 +127,7 @@ def extract(source, bounds):
                     edges.append([key, prev, end, round(length(part) * 1000), name, part[1:-1]])
                 prev = end
 
-    # Start near Rynek on the largest connected component.
+    # Pick a start near the requested location on the largest component.
     adjacency = {node: set() for node in ends}
     for _, a, b, *_ in edges:
         adjacency[a].add(b)
@@ -140,9 +141,10 @@ def extract(source, bounds):
             for neighbour in adjacency[current] & remaining:
                 remaining.remove(neighbour)
                 todo.append(neighbour)
-        if len(component) > len(largest):
+        if len(component) > len(largest) or (len(component) == len(largest) and min(component) < min(largest)):
             largest = component
-    target = ((22.0044 - lon) * DEG * math.cos(math.radians(lat)), (lat - 50.0376) * DEG)
+    x, y = start_at or (lon, lat)
+    target = ((x - lon) * DEG * math.cos(math.radians(lat)), (lat - y) * DEG)
     start = min(largest, key=lambda n: (math.dist(ends[n], target), n))
     return dict(schema=1, origin=[lat, lon], start=start, nodes=ends, edges=edges, context=context)
 
@@ -151,18 +153,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("url")
-    parser.add_argument("--out", type=Path, default=Path("assets/rzeszow"))
+    parser.add_argument("--id", default="rzeszow")
+    parser.add_argument("--title", default="Rzeszów")
+    parser.add_argument("--source-sha256", help="Digest of original PBF if using a clipped input")
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--bounds", type=float, nargs=4, default=[21.991, 50.026, 22.018, 50.047])
     args = parser.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.id):
+        parser.error("Invalid city id")
+    if args.source_sha256 and not re.fullmatch(r"[a-f0-9]{64}", args.source_sha256):
+        parser.error("Expected a SHA-256 digest in lowercase hex")
+    if args.out is None:
+        args.out = (Path("assets/rzeszow") if args.id == "rzeszow"
+                    else Path("assets/cities") / args.id)
     with args.source.open("rb") as stream:
         checksum = hashlib.file_digest(stream, "sha256").hexdigest()
     header = osm.FileProcessor(args.source).header
     date = header.get("osmosis_replication_timestamp")[:10]
-    graph = extract(args.source, args.bounds)
+    graph = extract(args.source, args.bounds, (22.0044, 50.0376) if args.id == "rzeszow" else None)
     payload = json.dumps(graph, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
-    manifest = dict(schema=1, id="rzeszow", revision=date + "-1", title="Rzeszów · Centrum",
+    manifest = dict(schema=1, id=args.id, revision=date + "-1", title=args.title + " · Centrum",
                     units="mm", coordinates="local-m", bounds=args.bounds, date=date,
-                    source=args.url, sourceSha256=checksum, sha256=hashlib.sha256(payload).hexdigest(),
+                    source=args.url, sourceSha256=args.source_sha256 or checksum, sha256=hashlib.sha256(payload).hexdigest(),
                     bytes=len(payload), copyright="© OpenStreetMap contributors",
                     license="https://opendatacommons.org/licenses/odbl/1-0/")
     args.out.mkdir(parents=True, exist_ok=True)

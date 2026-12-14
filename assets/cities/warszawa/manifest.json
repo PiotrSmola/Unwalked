@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "warszawa",
+  "revision": "2026-12-12-1",
+  "title": "Warszawa · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    20.997301,
+    52.235,
+    21.026699,
+    52.253
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/mazowieckie/mazowieckie-261212.osm.pbf",
+  "sourceSha256": "acdaca5c2728c702824d4f99fd7c95d3e6bf4e521e8caca876ac971c7e23142d",
+  "sha256": "bbf6f7c88811edb698fce23ecbfcaa119ca618754240421e09ff030a7dcea585",
+  "bytes": 2350093,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

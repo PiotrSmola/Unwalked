@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "bialystok",
+  "revision": "2026-12-12-1",
+  "title": "Białystok · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    23.144999,
+    53.123,
+    23.175001,
+    53.141
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/podlaskie/podlaskie-261212.osm.pbf",
+  "sourceSha256": "c767b91ca4f66b2f04437e579328e986dd63ce3ac5f80af2407315e9afb92850",
+  "sha256": "00a63a45767bebc6c1b9bf4cef16755bc174c61eaf6e49f5c524e940c3c32d7c",
+  "bytes": 1525462,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}
