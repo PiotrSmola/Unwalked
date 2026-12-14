@@ -144,7 +144,7 @@ Result match(Graph graph, List<Fix> samples) {
   var candidates = <_Candidate>[];
   Edge? current;
   double low = 0, high = 0;
-  bool counted = false;
+  bool? forward;
   for (final point in samples) {
     if (point.accuracy <= 0 ||
         point.accuracy > 20 ||
@@ -186,13 +186,21 @@ Result match(Graph graph, List<Fix> samples) {
               span.start > high + 0.01) {
             current = span.edge;
             low = high = span.start;
-            counted = false;
+            forward = null;
           }
           high = max(high, span.end);
           low = min(low, span.end);
-          if (!counted && high - low >= span.edge.metres * 0.8) {
+          // After a complete crossing, a second visit requires travelling
+          // back across the edge. Small reversals near a dead end don't count.
+          final distance = switch (forward) {
+            null => high - low,
+            true => high - span.end,
+            false => span.end - low,
+          };
+          if (distance >= span.edge.metres * 0.8) {
             path.add(span.edge.id);
-            counted = true;
+            forward = span.end > span.start;
+            low = high = span.end;
           }
         }
         candidates = next;

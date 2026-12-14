@@ -25,6 +25,31 @@ void main() {
       expect(result.mm, 2000000);
     }
   });
+  test('Heat counts a full return from a dead end but discovery is unique', () {
+    final twice = match(graph, replay(graph, 'a', ['ab', 'ab']));
+    expect(twice.path, ['ab', 'ab']);
+    expect(graph.fresh(twice.path, {}), 25000);
+    final partial = match(graph, [
+      for (final (i, x) in [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        20,
+        15,
+        10,
+        15,
+        20,
+        25,
+      ].indexed)
+        Fix(XY(x.toDouble(), 0), i * 4000, 3),
+    ]);
+    expect(partial.path, ['ab']);
+    final thrice = match(graph, replay(graph, 'b', ['ab', 'ab', 'ab']));
+    expect(thrice.path, ['ab', 'ab', 'ab']);
+  });
   test('Parallel pavements and an ambiguous centre', () {
     expect(match(graph, row(1)).path, ['ab']);
     expect(match(graph, row(7)).path, ['cd']);
