@@ -12,6 +12,7 @@ import '../core/device.dart';
 import '../l10n/strings.dart';
 import 'style.dart';
 import 'area_canvas.dart';
+import 'badge_gallery.dart';
 import 'stats.dart';
 import 'settings.dart';
 
@@ -149,11 +150,11 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
-  void message(String text) {
+  void message(String text, {SnackBarAction? action}) {
     if (mounted) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(text)));
+        ..showSnackBar(SnackBar(content: Text(text), action: action));
     }
   }
 
@@ -220,6 +221,59 @@ class _HomeState extends State<Home> {
     guard(() => widget.repo.set('area', g.key));
   }
 
+  Widget _header(BuildContext c) {
+    final collection = BadgeCollection(progress, widget.repo, widget.log);
+    final count = tab == 0 ? collection.pins.length : 0;
+    final active = recording && tab != 1;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(19, 5, 12, 0),
+      child: LayoutBuilder(
+        builder: (c, box) {
+          // Keep space for the wordmark, its gap and the header controls.
+          final space = box.maxWidth - 48 - (active ? 48 : 0) - 136;
+          final rowBelow = count > 0 && (c.large || space < count * 40);
+          return Column(
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Brand(),
+                    ),
+                  ),
+                  if (count > 0 && !rowBelow) ...[
+                    const SizedBox(width: 11),
+                    PinnedBadges(
+                      collection: collection,
+                      slot: (space / count).clamp(40.0, 48.0),
+                    ),
+                  ],
+                  if (active)
+                    IconButton(
+                      tooltip: t.ongoing,
+                      onPressed: () => go(1),
+                      icon: const Icon(
+                        Icons.fiber_manual_record,
+                        color: Colors.deepOrange,
+                      ),
+                    ),
+                  IconButton(
+                    tooltip: t.settings,
+                    onPressed: settings,
+                    icon: const Icon(Icons.settings_outlined),
+                  ),
+                ],
+              ),
+              if (rowBelow) PinnedBadges(collection: collection, slot: 48),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext c) {
     final labels = [t.map, t.walk, t.history, t.discoveries];
@@ -254,34 +308,7 @@ class _HomeState extends State<Home> {
               constraints: const BoxConstraints(maxWidth: 720),
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(19, 5, 12, 0),
-                    child: Row(
-                      children: [
-                        const Expanded(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Brand(),
-                          ),
-                        ),
-                        if (recording && tab != 1)
-                          IconButton(
-                            tooltip: t.ongoing,
-                            onPressed: () => go(1),
-                            icon: const Icon(
-                              Icons.fiber_manual_record,
-                              color: Colors.deepOrange,
-                            ),
-                          ),
-                        IconButton(
-                          tooltip: t.settings,
-                          onPressed: settings,
-                          icon: const Icon(Icons.settings_outlined),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _header(c),
                   Expanded(
                     child: ListView(
                       key: ValueKey((

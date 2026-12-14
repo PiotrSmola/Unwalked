@@ -4,6 +4,7 @@ import '../domain/graph.dart';
 import '../core/journal.dart';
 import 'style.dart';
 import 'area_canvas.dart';
+import 'badge_gallery.dart';
 import 'settings.dart' show showSources;
 
 class History extends StatelessWidget {
@@ -166,26 +167,6 @@ class Discoveries extends StatelessWidget {
     final goal = int.parse(log.prefs['goal'] ?? '300'),
         week = progress.week(DateTime.now());
     final covered = progress.covered;
-    Widget badge(String name, String hint, bool achieved, IconData icon) =>
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: CircleAvatar(
-            backgroundColor: achieved ? c.tint : c.line,
-            child: Icon(
-              achieved ? icon : Icons.lock_outline_rounded,
-              color: achieved ? c.green : c.mute,
-            ),
-          ),
-          title: Text(name, style: type(16)),
-          subtitle: Text(hint),
-          trailing: achieved
-              ? Icon(
-                  Icons.check_circle_rounded,
-                  color: c.green,
-                  semanticLabel: t.unlocked,
-                )
-              : null,
-        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -252,20 +233,7 @@ class Discoveries extends StatelessWidget {
           Stat(t.remaining, c.distance(g.total - covered)),
         ]),
         gap(20),
-        Text(t.badges, style: type(21)),
-        badge(
-          t.kilometre,
-          t.kmHint,
-          covered - g.length(g.initial) >= 1000000,
-          Icons.directions_walk,
-        ),
-        for (final n in [25, 50, 75])
-          badge(
-            '$n%',
-            t.badgeHint,
-            covered * 100 >= g.total * n,
-            Icons.emoji_events_outlined,
-          ),
+        BadgeGallery(collection: BadgeCollection(progress, repo, log)),
       ],
     );
   }

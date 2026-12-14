@@ -1,7 +1,7 @@
 name: unwalked
 description: Local walks and street discovery.
 publish_to: none
-version: 0.1.0-beta.1+2
+version: 0.1.0-beta.2+3
 
 environment:
   sdk: ^3.14.0

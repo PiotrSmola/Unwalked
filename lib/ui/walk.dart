@@ -117,7 +117,14 @@ extension _Walk on _HomeState {
     if (!mounted) return;
     update(() => busy = true);
     try {
-      if (save) await widget.repo.save(draft!);
+      int added = 0;
+      if (save) {
+        final entry = draft!;
+        final previous = progress.achievements.earned;
+        final after = Progress(graph, [...progress.history, entry]);
+        added = after.achievements.earned.difference(previous).length;
+        await widget.repo.save(entry);
+      }
       if (!graph.isDemo || broken) await walkChannel.invokeMethod('discard');
       update(() {
         draft = null;
@@ -126,7 +133,16 @@ extension _Walk on _HomeState {
         broken = false;
         tab = save ? 2 : 0;
       });
-      if (save && mounted) message(t.saved);
+      if (save && mounted) {
+        if (added == 0) {
+          message(t.saved);
+        } else {
+          message(
+            '${t.saved} · ${t.newBadges} +$added',
+            action: SnackBarAction(label: t.seeBadges, onPressed: () => go(3)),
+          );
+        }
+      }
     } catch (_) {
       if (mounted) message(t.error);
     } finally {
