@@ -39,7 +39,17 @@ Podgląd pokaże przebytą trasę, nowe metry, zmianę pokrycia i niepewne fragm
 
 ### 05   Powód, by wrócić
 
-Zaproponuj cel „Odkryj 300 m blisko domu”. Odznaki za pierwszy kilometr i progi 25%, 50%, 75% są opcjonalne. Unikaj serii karzących za przerwy. W wersji beta użytkownik wybiera długość pętli i kierunek.
+Domyślny cel tygodniowy to 300 m nowych odcinków. Osiągnięcia wynikają z historii danej wersji mapy. Kolekcja zawiera 20 odznak, z których do czterech można przypiąć na ekranie mapy. Wybranie kolejnej odznaki wymaga wskazania miejsca do podmiany.
+
+| Kategoria | Warunki |
+|---|---|
+| Pierwsze odkrycia | Pierwszy zapis, 300 m nowych odcinków na jednym spacerze, 1 km nowych odcinków łącznie |
+| Pora i długość spaceru | 20 minut podczas jednego spaceru, początek od 5:00 do 8:59, początek od 18:00 do 23:59, łącznie 5 godzin aktywnego marszu |
+| Regularność | Sobota i niedziela, wszystkie dni tygodnia, 5 i 20 zapisów, 4 tygodnie z aktywnością, 10 różnych dat |
+| Dystans | Łącznie 10 km, 25 km i 100 km |
+| Pokrycie sieci | 25%, 50%, 75% i 100% długości sieci pieszej |
+
+Tydzień zaczyna się w poniedziałek. Dni i tygodnie mogą być rozdzielone przerwami. Liczy się lokalna data rozpoczęcia spaceru. Usunięcie zapisu lub import historii przelicza osiągnięcia. Odznaki widoczne na mapie zawsze muszą spełniać warunek zdobycia.
 
 ### Wygląd
 

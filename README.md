@@ -22,6 +22,22 @@ Dane mapy © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
   <img src="docs/screenshots/summary.png" width="230" alt="Podsumowanie przykładowego spaceru przed zapisem">
 </p>
 
+## Kolekcja 20 odznak
+
+Otwórz **Odkrycia** i dotknij odznaki, żeby zobaczyć warunek oraz postęp. Wybierz **Przypnij na mapie**, aby pokazać samą odznakę obok nazwy aplikacji. Na wąskim ekranie odznaki pojawią się w osobnym rzędzie. Gdy wszystkie cztery miejsca są zajęte, dotknij odznaki do zastąpienia. Aby zwolnić miejsce, dotknij odznaki na ekranie mapy i wybierz **Odepnij odznakę**.
+
+<p>
+  <img src="docs/screenshots/achievements.png" width="230" alt="Odznaki zdobyte i zablokowane na mapie treningowej">
+  <img src="docs/screenshots/pinned.png" width="230" alt="Cztery odznaki na ekranie mapy">
+  <img src="docs/screenshots/replace.png" width="230" alt="Wybór odznaki do zastąpienia">
+</p>
+
+Dystans spacerów obejmuje znane drogi. Do odkryć zalicza się tylko nowe odcinki. Odznaki za regularność można zdobywać z przerwami. Po usunięciu spaceru aplikacja przelicza osiągnięcia. Odznaka, której warunku już nie spełniasz, znika z mapy.
+
+Każda mapa ma własną kolekcję. Na treningowej od początku odkryte jest 59,1% sieci, więc odznaki za 25% i 50% są już dostępne. W Rzeszowie zaczynasz od zera. Wcześniejsze zapisy spacerów zaliczają się do osiągnięć po aktualizacji. Kopia JSON zachowuje wybór i kolejność przypięć.
+
+[Zobacz wszystkie ilustracje](docs/screenshots/badges.png)
+
 ## Dane i prywatność
 
 Aplikacja przechowuje pomiary GPS w prywatnym szkicu do chwili zapisu lub odrzucenia. Po przerwaniu procesu można odzyskać szkic. Historia zawiera identyfikatory dopasowanych odcinków, czas i statystyki. Przerwy sygnału i niejednoznaczne dopasowania mogą obniżyć wynik. Odkryty dystans jest liczony raz dla obu kierunków przejścia.
