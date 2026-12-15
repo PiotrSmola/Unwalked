@@ -171,7 +171,7 @@ class Settings extends ConsumerWidget {
               onTap: () => showLicensePage(
                 context: c,
                 applicationName: 'Unwalked',
-                applicationVersion: '0.1.0-beta.4',
+                applicationVersion: '0.1.0-beta.5',
               ),
             ),
           ],

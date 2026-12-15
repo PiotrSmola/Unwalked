@@ -1,4 +1,5 @@
 import '../domain/achievements.dart';
+import '../domain/city.dart';
 import '../l10n/strings.dart';
 
 extension BadgeCopy on Achievement {
@@ -56,6 +57,29 @@ extension BadgeCopy on Achievement {
       hint: t.awardThreeQuartersHint,
     ),
     Achievement.wholeMap => (title: t.awardWholeMap, hint: t.awardWholeMapHint),
-    _ => (title: city!.title, hint: '${city!.motif}\n${t.cityQuest}'),
+    _ => (title: city!.title, hint: '${city!.motif(t)}\n${t.cityQuest}'),
+  };
+}
+
+extension on City {
+  String motif(Strings t) => switch (this) {
+    City.bialystok => t.motifBialystok,
+    City.bydgoszcz => t.motifBydgoszcz,
+    City.gdansk => t.motifGdansk,
+    City.gorzow => t.motifGorzow,
+    City.katowice => t.motifKatowice,
+    City.kielce => t.motifKielce,
+    City.krakow => t.motifKrakow,
+    City.lublin => t.motifLublin,
+    City.lodz => t.motifLodz,
+    City.olsztyn => t.motifOlsztyn,
+    City.opole => t.motifOpole,
+    City.poznan => t.motifPoznan,
+    City.rzeszow => t.motifRzeszow,
+    City.szczecin => t.motifSzczecin,
+    City.torun => t.motifTorun,
+    City.warszawa => t.motifWarszawa,
+    City.wroclaw => t.motifWroclaw,
+    City.zielonaGora => t.motifZielonaGora,
   };
 }

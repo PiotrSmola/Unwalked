@@ -1,26 +1,26 @@
 /// Stable identifiers for the included city centre extracts.
 enum City {
-  bialystok('Białystok', 'Pałac Branickich'),
-  bydgoszcz('Bydgoszcz', 'Spichrze nad Brdą'),
-  gdansk('Gdańsk', 'Żuraw'),
-  gorzow('Gorzów Wielkopolski', 'Estakada nad Wartą'),
-  katowice('Katowice', 'Spodek'),
-  kielce('Kielce', 'Kadzielnia'),
-  krakow('Kraków', 'Smok wawelski'),
-  lublin('Lublin', 'Brama Krakowska'),
-  lodz('Łódź', 'Fabryki włókiennicze'),
-  olsztyn('Olsztyn', 'Ukiel'),
-  opole('Opole', 'Wieża Piastowska'),
-  poznan('Poznań', 'Poznańskie koziołki'),
-  rzeszow('Rzeszów', 'Most Mazowieckiego'),
-  szczecin('Szczecin', 'Dźwigi portowe'),
-  torun('Toruń', 'Toruński piernik'),
-  warszawa('Warszawa', 'Pałac Kultury i Nauki'),
-  wroclaw('Wrocław', 'Wrocławski krasnal'),
-  zielonaGora('Zielona Góra', 'Winobranie');
+  bialystok('Białystok'),
+  bydgoszcz('Bydgoszcz'),
+  gdansk('Gdańsk'),
+  gorzow('Gorzów Wielkopolski'),
+  katowice('Katowice'),
+  kielce('Kielce'),
+  krakow('Kraków'),
+  lublin('Lublin'),
+  lodz('Łódź'),
+  olsztyn('Olsztyn'),
+  opole('Opole'),
+  poznan('Poznań'),
+  rzeszow('Rzeszów'),
+  szczecin('Szczecin'),
+  torun('Toruń'),
+  warszawa('Warszawa'),
+  wroclaw('Wrocław'),
+  zielonaGora('Zielona Góra');
 
-  const City(this.title, this.motif);
-  final String title, motif;
+  const City(this.title);
+  final String title;
   String get folder =>
       this == rzeszow ? 'assets/rzeszow' : 'assets/cities/$name';
   String get key => '$name@2026-12-12-1';
