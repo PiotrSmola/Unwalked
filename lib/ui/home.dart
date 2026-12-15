@@ -6,12 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/graph.dart';
+import '../domain/achievements.dart';
+import '../domain/city.dart';
+import 'badge_art.dart';
 import '../domain/planner.dart';
 import '../core/journal.dart';
+import '../core/atlas.dart';
 import '../core/device.dart';
 import '../l10n/strings.dart';
 import 'style.dart';
 import 'area_canvas.dart';
+import 'insights.dart';
 import 'badge_gallery.dart';
 import 'stats.dart';
 import 'settings.dart';
@@ -28,7 +33,7 @@ class Home extends StatefulWidget {
   });
   final Repository repo;
   final Journal log;
-  final List<Graph> maps;
+  final List<Area> maps;
   @override
   State<Home> createState() => _HomeState();
 }
@@ -39,9 +44,13 @@ typedef _Request = ({
   int metres,
   Set<String> known,
   Set<String> closed,
+  bool fill,
 });
-List<List<String>> _search(_Request r) =>
-    plan(r.g, r.start, r.metres, r.known, r.closed);
+List<List<String>> _search(_Request r) {
+  if (!r.fill) return plan(r.g, r.start, r.metres, r.known, r.closed);
+  final gaps = closeGaps(r.g, r.start, r.metres, r.known, r.closed);
+  return [if (gaps.isNotEmpty) gaps];
+}
 
 class _HomeState extends State<Home> {
   late Graph graph;
@@ -49,6 +58,8 @@ class _HomeState extends State<Home> {
   late String start;
   late Set<String> closed;
   int tab = 0, metres = 2000, choice = 0, request = 0;
+  bool fill = false, calculatingReturn = false;
+  ReturnTrip? returning;
   bool searching = false, busy = false, broken = false;
   List<List<String>> routes = [];
   List<String> get selected => routes.isEmpty ? const [] : routes[choice];
@@ -59,10 +70,15 @@ class _HomeState extends State<Home> {
   bool get recording =>
       live['state'] == 'recording' || live['state'] == 'paused';
   bool get locked =>
-      recording || draft != null || busy || broken || live['state'] == 'draft';
+      recording ||
+      loadingMap ||
+      draft != null ||
+      busy ||
+      broken ||
+      live['state'] == 'draft';
   Strings get t => context.t;
 
-  Graph lookup(String? key) => widget.maps.firstWhere(
+  Area lookup(String? key) => widget.maps.firstWhere(
     (m) => m.key == key,
     orElse: () => widget.maps.first,
   );
@@ -73,7 +89,15 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-    _load(lookup(widget.log.prefs['area']));
+    _load(widget.maps.first as Graph);
+    _restoreArea();
+  }
+
+  bool loadingMap = false;
+  Future<void> _restoreArea() async {
+    final initial = lookup(widget.log.prefs['area']);
+    if (graph.key != initial.key) await _activate(initial);
+    if (!mounted) return;
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       eventsSub = events.receiveBroadcastStream().listen(
         (event) => _status(event),
@@ -88,8 +112,10 @@ class _HomeState extends State<Home> {
     super.didUpdateWidget(old);
     if (widget.log == old.log) return;
     final area = widget.log.prefs['area'];
-    if (!locked && old.log.prefs['area'] != area && lookup(area) != graph) {
-      _load(lookup(area));
+    if (!locked &&
+        old.log.prefs['area'] != area &&
+        lookup(area).key != graph.key) {
+      _activate(lookup(area));
       return;
     }
     final p = Progress(graph, widget.log.records),
@@ -103,6 +129,8 @@ class _HomeState extends State<Home> {
 
   void _load(Graph g) {
     graph = g;
+    fill = false;
+    returning = null;
     progress = Progress(graph, widget.log.records);
     start = g.start;
     closed = widget.log.closed(g);
@@ -120,6 +148,7 @@ class _HomeState extends State<Home> {
       metres: metres,
       known: progress.known,
       closed: closed,
+      fill: fill,
     );
     searching = !graph.isDemo;
     if (!searching) {
@@ -154,7 +183,9 @@ class _HomeState extends State<Home> {
     if (mounted) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(text), action: action));
+        ..showSnackBar(
+          SnackBar(content: Text(text), action: action, persist: false),
+        );
     }
   }
 
@@ -186,16 +217,19 @@ class _HomeState extends State<Home> {
       for (final g in widget.maps)
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(
-            g.isDemo ? Icons.route_outlined : Icons.location_city_outlined,
-          ),
+          leading: g.isDemo
+              ? const SizedBox(width: 44, child: Icon(Icons.route_outlined))
+              : TrailBadge(
+                  Achievement.regional.singleWhere((a) => a.city?.key == g.key),
+                  size: 44,
+                ),
           title: Text(context.name(g), style: type(17)),
           subtitle: Text(
             g.isDemo
                 ? '${t.sample} · ${g.bytes ~/ 1000} kB'
-                : "OpenStreetMap · Geofabrik\n${g.key.split('@').last.substring(0, 10)} · ${context.numFmt(g.bytes / 1000000)} MB",
+                : "${g.key.split('@').last.substring(0, 10)} · ${context.numFmt(g.bytes / 1000000)} MB",
           ),
-          trailing: graph == g
+          trailing: graph.key == g.key
               ? Icon(Icons.check_circle, color: context.green)
               : null,
           onTap: () {
@@ -203,7 +237,15 @@ class _HomeState extends State<Home> {
             _switch(g);
           },
         ),
-      if (widget.maps.length < 2) Text(t.unavailable),
+      if (widget.maps.length < 2)
+        Text(t.unavailable)
+      else ...[
+        gap(10),
+        Text(
+          '© OpenStreetMap contributors · Geofabrik',
+          style: type(13, color: context.mute),
+        ),
+      ],
       gap(),
       TextButton.icon(
         onPressed: sources,
@@ -213,12 +255,35 @@ class _HomeState extends State<Home> {
     ]);
   }
 
-  void _switch(Graph g) {
-    update(() {
-      tab = 0;
-      if (g != graph) _load(g);
-    });
-    guard(() => widget.repo.set('area', g.key));
+  void _openCity(City city) {
+    final requested = lookup(city.key);
+    if (requested.key == city.key) {
+      _switch(requested);
+    } else {
+      message(t.unavailable);
+    }
+  }
+
+  Future<bool> _activate(Area area) async {
+    if (graph.key == area.key) return true;
+    update(() => loadingMap = true);
+    try {
+      final current = await openArea(area);
+      if (!mounted) return false;
+      update(() => _load(current));
+      return true;
+    } catch (_) {
+      if (mounted) message(t.unavailable);
+      return false;
+    } finally {
+      update(() => loadingMap = false);
+    }
+  }
+
+  Future<void> _switch(Area area) async {
+    if (locked || !await _activate(area) || !mounted) return;
+    go(0);
+    await guard(() => widget.repo.set('area', area.key));
   }
 
   Widget _header(BuildContext c) {
@@ -276,6 +341,9 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext c) {
+    if (loadingMap) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final labels = [t.map, t.walk, t.history, t.discoveries];
     const icons = [
       Icons.map_outlined,
@@ -293,7 +361,12 @@ class _HomeState extends State<Home> {
         maps: widget.maps,
         openMap: () => go(0),
       ),
-      _ => Discoveries(progress: progress, repo: widget.repo, log: widget.log),
+      _ => Discoveries(
+        progress: progress,
+        repo: widget.repo,
+        log: widget.log,
+        openCity: locked ? null : _openCity,
+      ),
     };
     return PopScope(
       canPop: tab == 0,
@@ -333,6 +406,7 @@ class _HomeState extends State<Home> {
                                 ),
                                 const SizedBox(width: 5),
                                 Flexible(
+                                  flex: 7,
                                   child: Text(
                                     c.large && graph.isDemo
                                         ? '${c.name(graph)} · ${t.example}'
@@ -355,6 +429,19 @@ class _HomeState extends State<Home> {
                                     child: Text(
                                       t.example,
                                       style: type(11, color: c.green),
+                                    ),
+                                  ),
+                                ],
+                                if (tab == 0) ...[
+                                  const Spacer(flex: 1),
+                                  IconButton(
+                                    tooltip: t.layers,
+                                    icon: const Icon(Icons.layers_outlined),
+                                    onPressed: () => Navigator.push(
+                                      c,
+                                      MaterialPageRoute(
+                                        builder: (_) => MapViews(progress),
+                                      ),
                                     ),
                                   ),
                                 ],

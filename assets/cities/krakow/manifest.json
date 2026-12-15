@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "krakow",
+  "revision": "2026-12-12-1",
+  "title": "Kraków · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    19.92298,
+    50.0527,
+    19.95102,
+    50.0707
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/malopolskie/malopolskie-261212.osm.pbf",
+  "sourceSha256": "42e6a85cba41b8f47dff7ee9eeb7c8c99b27b5aaeee42dce95a0faea2d2a53e6",
+  "sha256": "6e47956fde14a5105ae6bc70cd452a7b1b34151fbd8a018624af8adad440f5cc",
+  "bytes": 2420341,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

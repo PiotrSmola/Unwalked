@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/achievements.dart';
+import '../domain/city.dart';
 
 part 'badge_motifs.dart';
+part 'city_motifs.dart';
 
 /// Vector artwork uses the same 100-unit canvas for the gallery and tiny pins.
 class TrailBadge extends StatelessWidget {
@@ -110,6 +112,8 @@ class _Enamel extends CustomPainter {
         s.seal(_Frame.arch, _gold, 0x6040cf, 0xff8167, s.lighthouse);
       case Achievement.wholeMap:
         s.seal(_Frame.round, _gold, 0x162164, 0x2167c3, s.earth);
+      default:
+        s.cityScene(badge.city!);
     }
     canvas.restore();
   }

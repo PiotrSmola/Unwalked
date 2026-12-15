@@ -6,12 +6,59 @@ import 'package:unwalked/app.dart';
 import 'package:unwalked/core/database.dart';
 import 'package:unwalked/core/device.dart';
 import 'package:unwalked/core/journal.dart';
+import 'package:unwalked/domain/graph.dart';
 import 'package:unwalked/ui/area_canvas.dart';
 import 'package:unwalked/ui/home.dart';
 
 import 'graph_test.dart' show demo;
 
 void main() {
+  testWidgets('GPS away from the plan remains in the fitted map', (
+    tester,
+  ) async {
+    const points = {
+      'a': XY(0, 0),
+      'b': XY(100, 0),
+      'c': XY(980, 0),
+      'd': XY(1000, 0),
+    };
+    final graph = Graph(
+      key: 'sample',
+      start: 'a',
+      nodes: points,
+      roads: [
+        Edge('plan', 'a', 'b', 100000, '', [points['a']!, points['b']!]),
+        Edge('here', 'c', 'd', 20000, '', [points['c']!, points['d']!]),
+      ],
+    );
+    String? selected;
+    await tester.pumpWidget(
+      shell(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 398,
+              child: AreaCanvas(
+                graph: graph,
+                known: const {},
+                route: const ['plan'],
+                position: points['d'],
+                height: 300,
+                onTap: (e) => selected = e.id,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    // The full 1 km extent now fits between x=28 and x=328.
+    await tester.tapAt(const Offset(325, 141));
+    expect(selected, 'here');
+    await tester.tapAt(const Offset(43, 141));
+    expect(selected, 'plan');
+  });
+
   testWidgets('A transformed street is selected by its visible position', (
     tester,
   ) async {

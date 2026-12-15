@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "bydgoszcz",
+  "revision": "2026-12-12-1",
+  "title": "Bydgoszcz · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    17.986002,
+    53.114,
+    18.015998,
+    53.132
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-261212.osm.pbf",
+  "sourceSha256": "5a78262187e2fd0c66b43d76643c6bf7a17f49d4bb6b098c7b2ee2ab8a361ed0",
+  "sha256": "389d73b7285330d2d3c74845fdc06f7ec1b273130d2ab1dfe7290f7362044e2c",
+  "bytes": 2014735,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

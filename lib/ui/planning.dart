@@ -83,7 +83,7 @@ extension _Planning on _HomeState {
           ),
         spread([
           Text(
-            t.choose,
+            fill ? t.fillGaps : t.choose,
             style: type(20, color: c.ink, weight: FontWeight.w800),
           ),
           TextButton.icon(
@@ -93,6 +93,13 @@ extension _Planning on _HomeState {
           ),
         ]),
         gap(5),
+        if (fill) ...[
+          Text(
+            t.gapHint,
+            style: type(13, color: c.mute, weight: FontWeight.w500),
+          ),
+          gap(10),
+        ],
         if (searching) ...[
           const LinearProgressIndicator(),
           TextButton(
@@ -103,8 +110,12 @@ extension _Planning on _HomeState {
             child: Text(t.cancel),
           ),
         ] else if (routes.isEmpty) ...[
-          Panel(child: Text(t.noRoute)),
-          TextButton(onPressed: _distance, child: Text(t.plan)),
+          if (fill && covered == graph.total)
+            Panel(child: Text(t.finishedMap))
+          else ...[
+            Panel(child: Text(fill ? t.noGaps : t.noRoute)),
+            TextButton(onPressed: _distance, child: Text(t.plan)),
+          ],
         ] else ...[
           if (c.large || MediaQuery.sizeOf(c).width < 340)
             for (int i = 0; i < routes.length; i++)
@@ -141,12 +152,24 @@ extension _Planning on _HomeState {
                   : t.start,
             ),
           ),
-        if (selected.isNotEmpty)
+        spread([
           TextButton.icon(
-            onPressed: () => _list(true),
-            icon: const Icon(Icons.route_outlined),
-            label: Text(t.route),
+            onPressed: locked
+                ? null
+                : () => update(() {
+                    fill = !fill;
+                    _plan();
+                  }),
+            icon: Icon(fill ? Icons.loop : Icons.add_road),
+            label: Text(fill ? t.choose : t.fillGaps),
           ),
+          if (selected.isNotEmpty)
+            TextButton.icon(
+              onPressed: () => _list(true),
+              icon: const Icon(Icons.route_outlined),
+              label: Text(t.route),
+            ),
+        ]),
       ],
     );
   }
@@ -252,7 +275,7 @@ extension _Planning on _HomeState {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(t.target, style: type(22)),
+                Text(fill ? t.maxDistance : t.target, style: type(22)),
                 gap(),
                 Wrap(
                   spacing: 8,
@@ -276,7 +299,7 @@ extension _Planning on _HomeState {
                     labelText: t.custom,
                     hintText: '1500',
                     errorText: error,
-                    helperText: t.bounds,
+                    helperText: fill ? "300 – 10 000 m" : t.bounds,
                     helperMaxLines: 3,
                     errorMaxLines: 3,
                   ),
@@ -286,7 +309,7 @@ extension _Planning on _HomeState {
                   onPressed: () {
                     final n = int.tryParse(field) ?? 0;
                     if (n < 300 || n > 10000) {
-                      rebuild(() => error = t.bounds);
+                      rebuild(() => error = fill ? "300 – 10 000 m" : t.bounds);
                       return;
                     }
                     result = n;

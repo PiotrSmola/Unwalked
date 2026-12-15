@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "szczecin",
+  "revision": "2026-12-12-1",
+  "title": "Szczecin · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    14.539895,
+    53.419,
+    14.570105,
+    53.437
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/zachodniopomorskie-261212.osm.pbf",
+  "sourceSha256": "20a609b7ecc9124e576a392084c91d62d8a5a94a9dfb4a2587f42507daad650a",
+  "sha256": "89591af65f890c83ed1671e77e0bffe1e52ceb4e3331c67db562fd25fb6c3b60",
+  "bytes": 2009808,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

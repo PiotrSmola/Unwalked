@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "torun",
+  "revision": "2026-12-12-1",
+  "title": "Toruń · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    18.590041,
+    53.003,
+    18.619959,
+    53.021
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-261212.osm.pbf",
+  "sourceSha256": "5a78262187e2fd0c66b43d76643c6bf7a17f49d4bb6b098c7b2ee2ab8a361ed0",
+  "sha256": "759352b4ee010c895e959d7b6c75dff6f0bc22fb44c1c54935d4602176e4b555",
+  "bytes": 2581158,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

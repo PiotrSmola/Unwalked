@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "opole",
+  "revision": "2026-12-12-1",
+  "title": "Opole · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    17.9068,
+    50.659,
+    17.9352,
+    50.677
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/opolskie/opolskie-261212.osm.pbf",
+  "sourceSha256": "e088b2016fb0bfc436136a11451cf7f4a352984dd8659743f984785fc6a342d3",
+  "sha256": "15bc0cdbd81e2fb0903c64b580c3ad31d2a2644d16bee355722d83701cca877e",
+  "bytes": 1288836,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

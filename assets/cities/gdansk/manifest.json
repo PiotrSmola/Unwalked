@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "gdansk",
+  "revision": "2026-12-12-1",
+  "title": "Gdańsk · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    18.637558,
+    54.341,
+    18.668442,
+    54.359
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/pomorskie/pomorskie-261212.osm.pbf",
+  "sourceSha256": "8dee29a9f432e41fced8d9d0445ea791f1b8acfdb5879360b93997f671a1b8da",
+  "sha256": "c3a4137fd60db62d2645a541e1a712b05ab3184bcf5457c7035d144ce966175c",
+  "bytes": 1738239,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

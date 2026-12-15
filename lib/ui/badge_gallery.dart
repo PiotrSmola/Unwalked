@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/journal.dart';
 import '../domain/achievements.dart';
+import '../domain/city.dart';
 import 'badge_art.dart';
 import 'badge_copy.dart';
 import 'style.dart';
@@ -12,7 +13,8 @@ typedef _Change = ({bool unpin, Achievement? replace});
 
 /// The gallery and the map use the same detail sheet and pin actions.
 class BadgeCollection {
-  BadgeCollection(this.progress, this.repo, Journal journal)
+  final ValueChanged<City>? openCity;
+  BadgeCollection(this.progress, this.repo, Journal journal, {this.openCity})
     : pins = journal.pins(progress);
   final Progress progress;
   final Repository repo;
@@ -90,6 +92,19 @@ class BadgeCollection {
         bar(c, value / goal),
       ],
       gap(24),
+      if (badge.city != null &&
+          openCity != null &&
+          badge.city!.key != progress.graph.key) ...[
+        TextButton.icon(
+          icon: const Icon(Icons.map_outlined),
+          label: Text(t.openCity),
+          onPressed: () {
+            Navigator.pop(c);
+            openCity!(badge.city!);
+          },
+        ),
+        gap(6),
+      ],
       if (!earned)
         OutlinedButton(onPressed: () => Navigator.pop(c), child: Text(t.close))
       else if (pinned)
@@ -189,7 +204,7 @@ class PinnedBadges extends StatelessWidget {
   );
 }
 
-enum _Filter { all, earned, pinned }
+enum _Filter { all, regional, earned, pinned }
 
 class BadgeGallery extends StatefulWidget {
   const BadgeGallery({super.key, required this.collection});
@@ -205,15 +220,22 @@ class _BadgeGalleryState extends State<BadgeGallery> {
     final collection = widget.collection, t = c.t;
     final earned = collection.awards.earned, pins = collection.pins;
     final names = {
-      _Filter.all: t.badgeAll,
+      _Filter.all: t.standard,
+      _Filter.regional: t.regional,
       _Filter.earned: t.badgeEarned,
       _Filter.pinned:
           '${t.badgePinned} ${pins.length}/${Achievements.pinLimit}',
     };
     final badges = switch (filter) {
-      _Filter.all => Achievement.values,
+      _Filter.all => Achievement.classic,
+      _Filter.regional => Achievement.regional,
       _Filter.earned => earned.toList(),
       _Filter.pinned => pins,
+    };
+    final group = switch (filter) {
+      _Filter.all => Achievement.classic,
+      _Filter.regional => Achievement.regional,
+      _ => Achievement.values,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -224,7 +246,7 @@ class _BadgeGalleryState extends State<BadgeGallery> {
             style: type(22, color: c.ink, weight: FontWeight.w800),
           ),
           Text(
-            '${earned.length} / ${Achievement.values.length}',
+            '${group.where(earned.contains).length} / ${group.length}',
             style: type(16, color: c.green),
           ),
         ]),

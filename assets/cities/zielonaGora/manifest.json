@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "zielonaGora",
+  "revision": "2026-12-12-1",
+  "title": "Zielona Góra · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    15.491401,
+    51.93,
+    15.520599,
+    51.948
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-261212.osm.pbf",
+  "sourceSha256": "34625cfea884e8f7e747514b71d5e20f57c3bef0f069475f0fc6f4752c8d7d03",
+  "sha256": "c60601d2d4463c2e55b2d383753f97c404fab90f9de8a0c3125c9e7690ee7529",
+  "bytes": 1841204,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

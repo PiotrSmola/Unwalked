@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/graph.dart';
 import '../core/journal.dart';
+import '../core/atlas.dart';
 import '../core/device.dart';
 import '../app.dart' show repository, journal;
 import 'style.dart';
@@ -33,24 +34,22 @@ void showSources(BuildContext c) {
       onTap: () => open('https://opendatacommons.org/licenses/odbl/1-0/'),
     ),
     ListTile(
-      title: const Text('Geofabrik · Podkarpackie'),
+      title: const Text('Geofabrik · Polska'),
       trailing: const Icon(Icons.open_in_new),
-      onTap: () =>
-          open('https://download.geofabrik.de/europe/poland/podkarpackie.html'),
+      onTap: () => open('https://download.geofabrik.de/europe/poland.html'),
     ),
     ListTile(
       title: Text(t.database),
       trailing: const Icon(Icons.open_in_new),
-      onTap: () => open(
-        'https://github.com/PiotrSmola/Unwalked/tree/main/assets/rzeszow',
-      ),
+      onTap: () =>
+          open('https://github.com/PiotrSmola/Unwalked/tree/main/assets'),
     ),
   ]);
 }
 
 class Settings extends ConsumerWidget {
   const Settings({super.key, required this.maps, required this.locked});
-  final List<Graph> maps;
+  final List<Area> maps;
   final bool locked;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,7 +81,7 @@ class Settings extends ConsumerWidget {
       try {
         final data = await walkChannel.invokeMethod<String>('import');
         if (data == null) return;
-        final result = await compute(_preview, (data, maps));
+        final result = await previewBackup(data, maps);
         final missing = result.records
             .where((r) => !maps.any((g) => g.key == r.walk.area))
             .length;
@@ -172,7 +171,7 @@ class Settings extends ConsumerWidget {
               onTap: () => showLicensePage(
                 context: c,
                 applicationName: 'Unwalked',
-                applicationVersion: '0.1.0-beta.3',
+                applicationVersion: '0.1.0-beta.4',
               ),
             ),
           ],
@@ -183,5 +182,3 @@ class Settings extends ConsumerWidget {
 }
 
 String _backup(Journal log) => log.backup();
-Journal _preview((String, List<Graph>) data) =>
-    Journal.preview(data.$1, data.$2);

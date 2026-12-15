@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "olsztyn",
+  "revision": "2026-12-12-1",
+  "title": "Olsztyn · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    20.464769,
+    53.769,
+    20.495231,
+    53.787
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/warminsko-mazurskie-261212.osm.pbf",
+  "sourceSha256": "29407670ff2e54aab22c51cfaf3e2ecded5a80704b5f5beb99957226deb0e82e",
+  "sha256": "53226aec3f8ed6c3f72ab4fdf3d6ef7c35eaae56a0e680779ed8e45708fd9246",
+  "bytes": 1459591,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

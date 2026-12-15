@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "lodz",
+  "revision": "2026-12-12-1",
+  "title": "Łódź · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    19.442457,
+    51.759,
+    19.471543,
+    51.777
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/lodzkie/lodzkie-261212.osm.pbf",
+  "sourceSha256": "5a837865e8f3061372afb7d3fa2e93db3aec044a01334f93d410dbb14914cfd8",
+  "sha256": "7a80318152455f567c0586c1fa0e05d1b30f6d105c7013dd33575c9544508ef9",
+  "bytes": 2185414,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

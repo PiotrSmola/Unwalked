@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "kielce",
+  "revision": "2026-12-12-1",
+  "title": "Kielce · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    20.616739,
+    50.861,
+    20.645261,
+    50.879
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/swietokrzyskie/swietokrzyskie-261212.osm.pbf",
+  "sourceSha256": "f126d35ed79aa579e1efcd68c9e215a83f86ec2dc9a0f62a3f2c805fc43326d8",
+  "sha256": "9221fa2d2e62a7bbe21433f071f4bebbb70106d717078ab17da67997b8f6a8e9",
+  "bytes": 2328085,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

@@ -1,7 +1,7 @@
 name: unwalked
 description: Local walks and street discovery.
 publish_to: none
-version: 0.1.0-beta.3+4
+version: 0.1.0-beta.4+5
 
 environment:
   sdk: ^3.14.0
@@ -34,6 +34,23 @@ flutter:
   assets:
     - assets/spacer-demo.json
     - assets/rzeszow/
+    - assets/cities/bialystok/
+    - assets/cities/bydgoszcz/
+    - assets/cities/gdansk/
+    - assets/cities/gorzow/
+    - assets/cities/katowice/
+    - assets/cities/kielce/
+    - assets/cities/krakow/
+    - assets/cities/lublin/
+    - assets/cities/lodz/
+    - assets/cities/olsztyn/
+    - assets/cities/opole/
+    - assets/cities/poznan/
+    - assets/cities/szczecin/
+    - assets/cities/torun/
+    - assets/cities/warszawa/
+    - assets/cities/wroclaw/
+    - assets/cities/zielonaGora/
     - assets/fonts/OFL.txt
   fonts:
     - family: Manrope

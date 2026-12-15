@@ -9,6 +9,15 @@ const track = Color(0xff08775b);
 const unseen = Color(0xffd7894f);
 const visited = Color(0xff597981);
 
+const heatLevels = [1, 2, 4, 8, 16];
+const heatColors = [
+  Color(0xff3e87d5),
+  Color(0xff05b9ad),
+  Color(0xffefb326),
+  Color(0xffff7438),
+  Color(0xffe5366c),
+];
+
 class AreaCanvas extends StatefulWidget {
   const AreaCanvas({
     super.key,
@@ -21,12 +30,15 @@ class AreaCanvas extends StatefulWidget {
     this.moveStart,
     this.onSources,
     this.closed = const {},
+    this.heat,
+    this.destination,
     this.height = 290,
   });
   final Graph graph;
   final Set<String> known, closed;
   final List<String> route;
-  final String? start;
+  final String? start, destination;
+  final Map<String, int>? heat;
   final XY? position;
   final double height;
   final ValueChanged<Edge>? onTap;
@@ -200,9 +212,13 @@ class _AreaCanvasState extends State<AreaCanvas> {
 class _Frame {
   _Frame(AreaCanvas map, Size size) {
     final g = map.graph;
-    final points = g.isDemo || map.route.isEmpty
+    final route = g.isDemo || map.route.isEmpty
         ? g.nodes.values
         : map.route.expand((id) => g.edges[id]!.points);
+    // Keep an on-map GPS fix in view even after leaving the planned loop.
+    final points = map.position == null
+        ? route
+        : route.followedBy([map.position!]);
     final xs = points.map((p) => p.x), ys = points.map((p) => p.y);
     final left = xs.reduce(math.min),
         top = ys.reduce(math.min),
@@ -329,13 +345,26 @@ class _MapPainter extends CustomPainter {
         closed = Path(),
         base = Path();
     final names = <Offset, String>{};
+    final heat = map.heat;
+    final bands = [
+      if (heat != null)
+        for (final _ in heatLevels) Path(),
+    ];
     for (final e in g.edges.values) {
       final p = xy(e.points.first);
       if (!visible.inflate(e.metres * scale).contains(p)) continue;
       final pts = e.points.map(xy).toList();
       final known = map.known.contains(e.id);
       base.addPolygon(pts, false);
-      if (map.closed.contains(e.id)) {
+      if (heat != null) {
+        final count = heat[e.id] ?? 0;
+        if (count > 0) {
+          bands[heatLevels.lastIndexWhere((v) => v <= count)].addPolygon(
+            pts,
+            false,
+          );
+        }
+      } else if (map.closed.contains(e.id)) {
         closed.addPolygon(pts, false);
       } else if (routes.contains(e.id)) {
         route.addPolygon(pts, false);
@@ -358,7 +387,14 @@ class _MapPainter extends CustomPainter {
     }
     final paper = tone(0xfffffef9, 0xff141518);
     final w = demo ? 3.2 : (scale * 1.8).clamp(1.35, 3.3);
-    line(base, paper, demo ? 13 : w + 2.0);
+    line(
+      base,
+      heat == null ? paper : tone(0xffc7c9c4, 0xff40434b),
+      demo ? 13 : w + 2.0,
+    );
+    for (final (i, band) in bands.indexed) {
+      line(band, heatColors[i], (demo ? 5 : w + 1) + i * 0.9);
+    }
     line(
       fresh,
       demo ? tone(unseen.toARGB32(), 0xffd79f6a) : tone(0xffdfae80, 0xff998470),
@@ -429,6 +465,12 @@ class _MapPainter extends CustomPainter {
           pill: true,
         );
       }
+    }
+    if (map.destination != null) {
+      final at = xy(g.nodes[map.destination]!);
+      canvas.drawCircle(at, 11, Paint()..color = Colors.white);
+      canvas.drawCircle(at, 8, Paint()..color = pine);
+      canvas.drawCircle(at, 4.5, Paint()..color = sun);
     }
     if (map.position != null) {
       final at = xy(map.position!);
@@ -607,5 +649,7 @@ class _MapPainter extends CustomPainter {
       map.position != old.map.position ||
       map.known != old.map.known ||
       map.route != old.map.route ||
+      map.heat != old.map.heat ||
+      map.destination != old.map.destination ||
       map.closed != old.map.closed;
 }

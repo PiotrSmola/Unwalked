@@ -22,6 +22,7 @@ class WalkService : Service(), LocationListener {
     private val journal by lazy { TrackJournal(this) }
     private val clock = Handler(Looper.getMainLooper())
     private var area = ""
+    private var walkId = ""
     private var pl = true
     private var paused = false
     private var elapsed = 0L
@@ -37,6 +38,7 @@ class WalkService : Service(), LocationListener {
         return buildMap {
             put("state", if (paused) "paused" else "recording")
             put("area", area)
+            put("id", walkId)
             put("duration", duration())
             put("distance", (distance * 1000).toLong())
             if (p != null && now() - p.elapsedRealtimeNanos / 1000000 <= 20000) {
@@ -103,7 +105,8 @@ class WalkService : Service(), LocationListener {
                     pl = intent.getBooleanExtra("pl", true)
                     since = now()
                     startForeground(NOTICE, notice())
-                    journal.create(UUID.randomUUID().toString(), area, System.currentTimeMillis())
+                    walkId = UUID.randomUUID().toString()
+                    journal.create(walkId, area, System.currentTimeMillis())
                     live = this
                     listen()
                     clock.post(tick)

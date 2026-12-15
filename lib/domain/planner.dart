@@ -15,6 +15,8 @@ class _Tree {
     Map<String, List<Edge>> links,
     int budget, {
     Set<String> used = const {},
+    Set<String> explored = const {},
+    int penalty = 3,
     String? goal,
   }) {
     final queue = HeapPriorityQueue<_Entry>((a, b) {
@@ -29,7 +31,14 @@ class _Tree {
       if (p.node == goal) break;
       for (final edge in links[p.node] ?? const <Edge>[]) {
         final node = edge.other(p.node);
-        final next = p.cost + edge.mm * (used.contains(edge.id) ? 3 : 1);
+        final next =
+            p.cost +
+            edge.mm *
+                (used.contains(edge.id)
+                    ? penalty
+                    : explored.contains(edge.id)
+                    ? 2
+                    : 1);
         if (next > budget || next >= (cost[node] ?? budget + 1)) continue;
         via[node] = edge;
         cost[node] = next;
@@ -81,12 +90,7 @@ List<List<String>> plan(
     g.examples.values.forEach(add);
   }
   if (ranked.isEmpty) {
-    final links = <String, List<Edge>>{};
-    for (final e in g.edges.values) {
-      if (closed.contains(e.id)) continue;
-      (links[e.a] ??= []).add(e);
-      (links[e.b] ??= []).add(e);
-    }
+    final links = _network(g, closed);
     final tree = _Tree(start, links, limit ~/ 2);
     final choices = <int, ({String id, double score})>{};
     for (final entry in tree.cost.entries) {
@@ -126,4 +130,117 @@ List<List<String>> plan(
       return a.key.compareTo(b.key);
     });
   return entries.take(2).map((e) => e.value.path).toList();
+}
+
+Map<String, List<Edge>> _network(Graph g, Set<String> closed) {
+  final links = <String, List<Edge>>{};
+  for (final edge in g.edges.values) {
+    if (closed.contains(edge.id)) continue;
+    (links[edge.a] ??= []).add(edge);
+    (links[edge.b] ??= []).add(edge);
+  }
+  return links;
+}
+
+/// Visit nearby missing edges, keeping enough distance in reserve for the
+/// shortest way home. Unlike leisure loops, a dead end may require backtracking.
+List<String> closeGaps(
+  Graph g,
+  String start,
+  int metres,
+  Set<String> known,
+  Set<String> closed,
+) {
+  final links = _network(g, closed);
+  var budget = metres * 1000;
+  final home = _Tree(start, links, budget);
+  final path = <String>[];
+  final seen = {...known};
+  var at = start;
+  while (budget > 0) {
+    final todo = HeapPriorityQueue<_Entry>((a, b) {
+      final order = a.cost.compareTo(b.cost);
+      return order != 0 ? order : a.node.compareTo(b.node);
+    })..add((node: at, cost: 0));
+    final cost = {at: 0};
+    final via = <String, Edge>{};
+    Edge? target;
+    var from = at;
+    while (todo.isNotEmpty && target == null) {
+      final current = todo.removeFirst();
+      if (current.cost != cost[current.node]) continue;
+      for (final edge in links[current.node] ?? const <Edge>[]) {
+        final next = edge.other(current.node);
+        final length = current.cost + edge.mm;
+        if (length + (home.cost[next] ?? budget) > budget) continue;
+        if (!seen.contains(edge.id)) {
+          if (target == null || edge.mm > target.mm) {
+            target = edge;
+            from = current.node;
+          }
+        } else if (length < (cost[next] ?? budget + 1)) {
+          cost[next] = length;
+          via[next] = edge;
+          todo.add((node: next, cost: length));
+        }
+      }
+    }
+    if (target == null) break;
+    final approach = <String>[];
+    var node = from;
+    while (node != at) {
+      final e = via[node]!;
+      approach.add(e.id);
+      node = e.other(node);
+    }
+    path.addAll(approach.reversed);
+    path.add(target.id);
+    seen.add(target.id);
+    budget -= cost[from]! + target.mm;
+    at = target.other(from);
+  }
+  return [...path, ...home.to(at).reversed];
+}
+
+/// Prioritise a different way back, then new streets. Keep the shortest
+/// route available if bridges, exclusions or distance rule out a detour.
+List<String> wayBack(
+  Graph g,
+  String from,
+  String to,
+  Set<String> outbound,
+  Set<String> known,
+  Set<String> closed,
+) {
+  final links = _network(g, closed);
+  final direct = _Tree(from, links, g.total, goal: to);
+  final distance = direct.cost[to];
+  if (distance == null || distance == 0) return [];
+  final limit = distance + min<int>(1000000, max<int>(150000, distance ~/ 2));
+  var best = direct.to(to);
+  (int, int, int) score(List<String> p) => (
+    g.length(p.where(outbound.contains)),
+    -g.fresh(p, {...known, ...outbound}),
+    g.length(p),
+  );
+  for (final penalty in [2, 5, 12]) {
+    final tree = _Tree(
+      from,
+      links,
+      limit * penalty,
+      goal: to,
+      used: outbound,
+      explored: known,
+      penalty: penalty,
+    );
+    if (!tree.cost.containsKey(to)) continue;
+    final path = tree.to(to);
+    if (g.length(path) > limit) continue;
+    final a = score(path), b = score(best);
+    if (a.$1 < b.$1 ||
+        a.$1 == b.$1 && (a.$2 < b.$2 || a.$2 == b.$2 && a.$3 < b.$3)) {
+      best = path;
+    }
+  }
+  return best;
 }

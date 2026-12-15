@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "poznan",
+  "revision": "2026-12-12-1",
+  "title": "Poznań · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    16.919247,
+    52.399,
+    16.948753,
+    52.417
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/wielkopolskie/wielkopolskie-261212.osm.pbf",
+  "sourceSha256": "c666ccb61e05228bc4c2430b2d7ad35e57f2d4c2402847dd26b33685c15bbdb2",
+  "sha256": "f78890ec60404b70c4b44586a531fa81abed7ab3f33fa26e89dfcddabaf78370",
+  "bytes": 1983250,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

@@ -48,11 +48,14 @@ extension _Walk on _HomeState {
     final state = data['state'];
     update(() {
       live = data;
-      if (data['area'] != null && graph.key != data['area']) {
-        _load(lookup(data['area']));
-      }
+
       if (state == 'draft') tab = 1;
     });
+    if (data['area'] != null && graph.key != data['area'] && !loadingMap) {
+      final area = lookup(data['area']);
+      if (area.key == data['area']) await _activate(area);
+    }
+    if (!mounted) return;
     if (data['error'] == 'location') message(t.locationError);
     if (data['error'] == 'storage') message(t.error);
     if (state == 'draft') await _recover(stopped: true);
@@ -85,8 +88,9 @@ extension _Walk on _HomeState {
         return;
       }
       if (!mounted) return;
-      final g = lookup(state['area']);
-      if (g.key != state['area']) throw const FormatException();
+      final area = lookup(state['area']);
+      if (area.key != state['area']) throw const FormatException();
+      final g = graph.key == area.key ? graph : await openArea(area);
       final data = await walkChannel.invokeMapMethod('recover');
       if (data == null || data['state'] != 'draft') {
         throw const FormatException();
@@ -121,13 +125,14 @@ extension _Walk on _HomeState {
       if (save) {
         final entry = draft!;
         final previous = progress.achievements.earned;
-        final after = Progress(graph, [...progress.history, entry]);
+        final after = Progress(graph, [...widget.log.records, entry]);
         added = after.achievements.earned.difference(previous).length;
         await widget.repo.save(entry);
       }
       if (!graph.isDemo || broken) await walkChannel.invokeMethod('discard');
       update(() {
         draft = null;
+        returning = null;
         live = {};
         previewStart = null;
         broken = false;
@@ -147,6 +152,38 @@ extension _Walk on _HomeState {
       if (mounted) message(t.error);
     } finally {
       update(() => busy = false);
+    }
+  }
+
+  Future<void> _navigateBack() async {
+    if (calculatingReturn || !recording) return;
+    update(() => calculatingReturn = true);
+    try {
+      final data = await walkChannel.invokeMapMethod('snapshot');
+      if (!mounted || data == null || !recording || data['area'] != graph.key) {
+        return;
+      }
+      final trip = await compute(returnTrip, (
+        graph: graph,
+        data: data,
+        known: progress.known,
+        closed: closed,
+      ));
+      if (!mounted ||
+          live['state'] != 'recording' ||
+          live['id'] != data['id']) {
+        return;
+      }
+      update(() => returning = trip == null || trip.path.isEmpty ? null : trip);
+      if (trip == null) {
+        message(t.backFail);
+      } else if (trip.path.isEmpty) {
+        message(t.atStart);
+      }
+    } catch (_) {
+      if (mounted && recording) message(t.backFail);
+    } finally {
+      update(() => calculatingReturn = false);
     }
   }
 
@@ -283,15 +320,54 @@ extension _Walk on _HomeState {
             label: Text(t.stop),
           ),
           gap(),
+          if (returning case final trip?) ...[
+            spread([
+              Stat(t.backHome, c.distance(graph.length(trip.path))),
+              Stat(t.added, '+${c.distance(trip.fresh)}', color: c.warm),
+            ]),
+            gap(5),
+            Text(
+              '${t.backOverlap} · ${c.distance(trip.retraced)}',
+              style: type(14, color: c.mute),
+            ),
+            gap(10),
+          ],
           AreaCanvas(
             graph: graph,
             known: progress.known,
-            route: selected,
-            start: start,
-            position: pos,
+            route: returning?.path ?? selected,
+            start: returning == null ? start : null,
+            destination: returning?.destination,
+            position: outside ? null : pos,
             onSources: sources,
           ),
-          if (nearest != null && !outside && (live['accuracy'] as num) <= 20)
+          gap(12),
+          OutlinedButton.icon(
+            onPressed:
+                paused ||
+                    pos == null ||
+                    outside ||
+                    (live['accuracy'] as num) > 20 ||
+                    calculatingReturn
+                ? null
+                : _navigateBack,
+            icon: const Icon(Icons.turn_left_rounded),
+            label: Text(returning == null ? t.backHome : t.recalculate),
+          ),
+          if (calculatingReturn) const LinearProgressIndicator(),
+          gap(8),
+          Text(
+            t.backHint,
+            style: type(13, color: c.mute, weight: FontWeight.w500),
+          ),
+          if (returning != null)
+            TextButton(
+              onPressed: () => update(() => returning = null),
+              child: Text(t.exitBack),
+            )
+          else if (nearest != null &&
+              !outside &&
+              (live['accuracy'] as num) <= 20)
             TextButton.icon(
               onPressed: () {
                 update(() {
@@ -356,10 +432,7 @@ extension _Walk on _HomeState {
         ),
         gap(8),
         if (graph.isDemo && widget.maps.length > 1)
-          TextButton(
-            onPressed: () => _switch(widget.maps.last),
-            child: Text(t.realMap),
-          )
+          TextButton(onPressed: area, child: Text(t.area))
         else
           TextButton(onPressed: () => go(0), child: Text(t.plan)),
       ],

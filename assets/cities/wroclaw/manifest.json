@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "wroclaw",
+  "revision": "2026-12-12-1",
+  "title": "Wrocław · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    17.017665,
+    51.101,
+    17.046335,
+    51.119
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/dolnoslaskie/dolnoslaskie-261212.osm.pbf",
+  "sourceSha256": "ac9204b224a2b05444d0dd9dcd03f1ce5267e63a2fcfb28afd28714c62a27e72",
+  "sha256": "b1d4863632278d1e1a3f4fed714772958f46e64c80bf49435ed2fbba6c88c227",
+  "bytes": 2517728,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

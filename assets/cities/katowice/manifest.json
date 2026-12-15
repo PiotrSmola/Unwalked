@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "katowice",
+  "revision": "2026-12-12-1",
+  "title": "Katowice · Centrum",
+  "units": "mm",
+  "coordinates": "local-m",
+  "bounds": [
+    19.007923,
+    50.25,
+    19.036077,
+    50.268
+  ],
+  "date": "2026-12-12",
+  "source": "https://download.geofabrik.de/europe/poland/slaskie/slaskie-261212.osm.pbf",
+  "sourceSha256": "1ca606e061b9ccb8f01bd56ac3eb036d8bc7e737e56f1a361d525ebd41c25823",
+  "sha256": "29799aa348287b2be7296da32b20ac04fe6bbdced414ad398f5e8b6401bf9e34",
+  "bytes": 2067499,
+  "copyright": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}
