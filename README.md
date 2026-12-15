@@ -1,83 +1,107 @@
 # Unwalked
 
-Zaplanuj spacer z powrotem do punktu startu i zobacz, ile nowych ulic odkryjesz po drodze. Unwalked działa offline na Androidzie 7.0 i nowszym. Zawiera mapę treningową oraz wycinki centrów wszystkich 18 miast wojewódzkich. Interfejs jest dostępny po polsku i angielsku.
+Unwalked is an offline walking app for **Android 7.0 and later**. Pick a distance, find a loop that takes you down unfamiliar streets and see how much of the neighbourhood you have explored. The app includes a practice map and the city centres of all 18 of Poland’s provincial capitals.
 
 <p>
-  <img src="docs/screenshots/rzeszow-pin.png" width="270" alt="Rzeszów w trybie ciemnym z odznaką Mostu Mazowieckiego">
-  <img src="docs/screenshots/gaps.png" width="270" alt="Domykanie okolicy na jasnej mapie treningowej">
+  <img src="docs/screenshots/rzeszow-pin.png" width="270" alt="A planned walk in Rzeszów with the city badge pinned above the map">
+  <img src="docs/screenshots/gaps.png" width="270" alt="A loop through unexplored streets on the practice map">
 </p>
 
-Dane mapy © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Bazy pochodne, źródła i zakres map](assets/cities/README.md)
+## Choose your language
 
-## Pierwszy spacer
+Unwalked supports **English** and **Polish**. It follows your device language by default. If your device uses another language, the app falls back to English.
 
-1. Na mapie treningowej wybierz **Pętlę A** i **Symuluj spacer**. Podsumowanie pokazuje 1 400 nowych metrów. Po zapisaniu pokrycie rośnie z 59,1% do 90,9%. Kolejne przejście tej samej pętli daje 0 nowych metrów.
-2. Dotknij nazwy mapy i wybierz **Rzeszów · Centrum**. Historia każdej mapy jest osobna. Przytrzymaj mapę, aby przenieść start. Dotknięcie odcinka pokazuje jego szczegóły i pozwala wykluczyć go z planowania.
-3. Ustaw dystans od 300 m do 10 km. Planer szuka pętli w granicach ±10% celu i preferuje nowe odcinki. Przy braku trasy zmień start lub dystans. Na miejscu sprawdzaj znaki i dostępność przejść.
-4. **Zacznij spacer** włącza nagrywanie po uzyskaniu zgody na dokładną lokalizację. Pauza, wznowienie i zakończenie są dostępne w aplikacji oraz w powiadomieniu, jeśli jest włączone.
-5. Obejrzyj wynik i zapisz spacer lub odrzuć szkic. W **Historii** można usunąć zapis. **Odkrycia** pokazują cel tygodniowy i odznaki.
+Tap the gear icon and open **Settings → Language** (**Ustawienia → Język**). Choose **English** or **Polski** to switch immediately. The app remembers your choice after you close it. Choose **System** (**Systemowy**) to follow your device again. City and street names keep their local spelling.
 
-## Odkrywanie okolicy
+## Take your first walk
 
-**Domknij okolicę** na dole mapy szuka bliskich nieodkrytych odcinków. Wybrany dystans stanowi górną granicę całego spaceru z powrotem do startu. Plan może prowadzić do końca ślepej uliczki i z powrotem. Gdy zabraknie dostępnych odcinków w tym zasięgu, zwiększ dystans lub przesuń start.
+1. **Try the practice map.** Choose **Loop A** and tap **Simulate walk**. You can try it without GPS. Save the walk to add 1,400 m of new streets and bring coverage from 59.1% to 90.9%. Walking the same loop again adds distance but no new streets.
+2. **Choose a city.** Tap the map name and select a city centre, such as **Rzeszów · Centre**. Each map has its own history. Press and hold to move the start. Tap a street segment to see its details or exclude it from future routes.
+3. **Plan a loop.** Pick a distance from 300 m to 10 km. The planner looks for loops within 10% of your target and favours unexplored streets. If it finds no suitable loop, try another start or distance. Check signs and access conditions as you walk.
+4. **Record your walk.** Tap **Start walk** and allow precise location access. Pause, resume or finish in the app or from the Android notification if notifications are enabled.
+5. **Review the result.** Choose **Save walk** or **Discard**. You can delete saved walks in **History**. Open **Discoveries** to see your weekly goal, explorer level and badges.
 
-**Wracaj inną drogą** znajdziesz na ekranie aktywnego spaceru GPS pod mapą. Celem jest pierwszy wiarygodny pomiar z tego spaceru. Planer stara się ominąć przebyte odcinki, a gdy wybór jest ograniczony, może zaproponować powrót tą samą drogą. Widać długość trasy, nowe metry oraz część wspólną. Po zejściu z trasy użyj przycisku ponownego przeliczenia. Wyłączenie trasy powrotnej pozostawia nagrywanie włączone.
+## Explore nearby streets and find your way back
+
+**Fill nearby gaps** looks for unexplored segments near your starting point. The distance you choose is a limit for the entire walk, including the return. The route can take you down a dead end and back. If there are no new streets within reach, move the start or increase the distance.
+
+During a GPS walk, tap **Find another way back** below the map. The app plans a route to your first reliable GPS position and tries to avoid retracing your steps. It shows the distance back, how much is new and how much you have already walked. If the street layout limits your options, you may need to retrace part of the route.
+
+Tap **Recalculate** if you leave the suggested route. **Exit return mode** keeps the walk recording.
 
 <p>
-  <img src="docs/screenshots/gps.png" width="230" alt="Bieżąca pozycja GPS poza zaplanowaną pętlą">
-  <img src="docs/screenshots/return.png" width="230" alt="Trasa powrotna z nowymi odcinkami">
+  <img src="docs/screenshots/gps.png" width="230" alt="The blue GPS marker shows the walker outside the planned loop">
+  <img src="docs/screenshots/return.png" width="230" alt="A route back to the start showing new and retraced distances">
 </p>
 
-## Historia i postęp
+## Review your progress
 
-- **Mapa w czasie** pozwala prześledzić odkrycia od stanu początkowego, krok po kroku, suwakiem lub przez odtwarzanie kolejnych spacerów.
-- **Heatmapa** pokazuje, ile razy przeszedłeś dany odcinek do wybranego momentu. Dotknij ulicy, by sprawdzić liczbę przejść i datę odkrycia. Oba widoki otworzysz w Historii i ikoną warstw na mapie.
-- **Podsumowania** w Historii pokazują dystans, nowe odcinki, aktywne dni, czas, najdłuższy spacer i zdobyte odznaki. Dotknij słupka w rocznym wykresie lub nazwy miesiąca, aby przejrzeć poszczególne dni. Spacer przypisujemy do lokalnej daty rozpoczęcia.
-- **Poziom odkrywcy** w Odkryciach rośnie osobno na każdej mapie. Każde 10 m odkrytych ulic daje 1 XP, a każde 100 m spaceru kolejne 1 XP. Cząstkowy dystans przechodzi na kolejny spacer. Poziom 2 wymaga 100 XP, poziom 3 wymaga 300 XP.
+Open **History** or tap the layers icon on the map to see how your walks have changed the map.
+
+- **Map timeline** lets you replay your walks in order, step through them one at a time or drag the slider to a particular walk.
+- **Heatmap** colours each segment by how often you walked it up to that point. Tap a segment to see its count and the date you first explored it. Walking to the end of a street and back counts as two passes and one discovery.
+
+Open **History → Reports** to see distance, new streets, active days, walking time, your longest walk and badges earned that month or year. Tap a bar on the yearly chart or a month in the list to see the daily breakdown. Each walk counts towards the local date it started.
 
 <p>
-  <img src="docs/screenshots/timeline.png" width="230" alt="Stan mapy po jedenastu spacerach">
-  <img src="docs/screenshots/heat.png" width="230" alt="Pięć kolorów częstości przejść na mapie">
-  <img src="docs/screenshots/year.png" width="230" alt="Wykres roczny i zdobyte odznaki">
+  <img src="docs/screenshots/timeline.png" width="230" alt="Map timeline paused after the eleventh walk">
+  <img src="docs/screenshots/heat.png" width="230" alt="Five colours show how often each street was walked">
+  <img src="docs/screenshots/year.png" width="230" alt="Yearly distance chart, activity totals and badges earned">
 </p>
 
-Zrzuty z Rzeszowa pokazują symulację GPS i przykładową historię 27 spacerów. Nowa instalacja zaczyna z pustą historią.
+The Rzeszów screenshots use simulated GPS positions and a sample history of 27 walks. A fresh installation starts with an empty history.
 
-## 20 odznak klasycznych i 18 regionalnych
+## Explorer levels and badges
 
-**Regionalne** zdobywasz po odkryciu 25 różnych odcinków w danym mieście. Możesz zebrać je podczas kilku spacerów. Powtórki podbijają licznik przejść na heatmapie. Każde miasto ma własny motyw. Dotknij odznaki innego miasta, by otworzyć jego mapę.
+Your **Explorer level** is separate for each map. Earn 1 XP for every 10 m of newly explored streets and another 1 XP for every 100 m walked. Partial distances carry over between walks. Level 2 starts at 100 XP and level 3 at 300 XP.
 
-![Ilustrowane odznaki dla wszystkich miast wojewódzkich](docs/screenshots/cities.png)
+### 18 regional badges
 
-Otwórz **Odkrycia** i dotknij odznaki, żeby zobaczyć warunek oraz postęp. Wybierz **Przypnij na mapie**, aby pokazać samą odznakę obok nazwy aplikacji. Na wąskim ekranie odznaki pojawią się w osobnym rzędzie. Gdy wszystkie cztery miejsca są zajęte, dotknij odznaki do zastąpienia. Aby zwolnić miejsce, dotknij odznaki na ekranie mapy i wybierz **Odepnij odznakę**.
+Explore **25 distinct segments** in a city to earn its badge. You can do this over several walks. Regional badges are shared across maps. Tap another city’s badge and choose **Open city map** to plan a walk there.
+
+![The 18 regional badges featuring landmarks and local traditions from Poland’s provincial capitals](docs/screenshots/cities.png)
+
+### 20 classic badges
+
+Classic badges track distance, discoveries, regular walks and coverage on each map. You can take breaks between qualifying days or weeks. The practice map starts at 59.1% coverage, so its 25% and 50% badges are already available. City maps start at zero.
+
+[View all 20 classic badges](docs/screenshots/badges.png)
+
+### Pin your favourites
+
+Open **Discoveries** and tap a badge to see its requirements and your progress. Select **Pin to map** to display the badge next to the app name. On narrow screens the badges move to a separate row.
+
+Each map has room for **up to four badges**. If all slots are full, choose which badge to replace. To free a slot, tap a pinned badge on the map and select **Unpin badge**.
 
 <p>
-  <img src="docs/screenshots/level.png" width="230" alt="Poziom odkrywcy i odznaki klasyczne">
-  <img src="docs/screenshots/region.png" width="230" alt="Warunek zdobycia odznaki za Rzeszów">
-  <img src="docs/screenshots/other-city.png" width="230" alt="Odznaka Rzeszowa w kolekcji na mapie Bydgoszczy">
+  <img src="docs/screenshots/level.png" width="230" alt="Explorer level, weekly goal and classic badges">
+  <img src="docs/screenshots/region.png" width="230" alt="The Rzeszów badge showing the Tadeusz Mazowiecki Bridge">
+  <img src="docs/screenshots/other-city.png" width="230" alt="A badge earned in Rzeszów is also available on the Bydgoszcz map">
 </p>
 
-Dystans spacerów obejmuje znane drogi. Do odkryć zalicza się tylko nowe odcinki. Odznaki za regularność można zdobywać z przerwami. Po usunięciu spaceru aplikacja przelicza osiągnięcia. Odznaka, której warunku już nie spełniasz, znika z mapy.
+Walks saved before an update still count. Deleting a walk recalculates your progress and removes any pinned badges you no longer qualify for.
 
-Każda mapa ma własne odznaki klasyczne i osobny wybór przypięć. Odznaki regionalne są wspólne dla wszystkich map. Na treningowej od początku odkryte jest 59,1% sieci, więc odznaki za 25% i 50% są już dostępne. Na mapach miast zaczynasz od zera. Wcześniejsze zapisy spacerów zaliczają się do osiągnięć po aktualizacji. Kopia JSON zachowuje wybór i kolejność przypięć.
+## Privacy and backups
 
-[Zobacz wszystkie odznaki klasyczne](docs/screenshots/badges.png)
+Unwalked keeps raw GPS samples in a private draft until you save or discard the walk. If the app closes unexpectedly, you can recover the draft. Saved history contains matched segment IDs, timing and statistics. Signal gaps and uncertain matches can reduce the distance credited as explored. Each segment counts towards coverage once, in either direction.
 
-## Dane i prywatność
+In **Settings**, use **Export backup** or **Import backup** to transfer your history, preferences and pinned badges in a JSON file. The file preserves the order of your pins. It excludes raw GPS coordinates, but segment IDs can reveal where you walked. Store it securely. Import checks the file’s checksum, skips identical walks and replaces your settings with the imported preferences.
 
-Aplikacja przechowuje pomiary GPS w prywatnym szkicu do chwili zapisu lub odrzucenia. Po przerwaniu procesu można odzyskać szkic. Historia zawiera identyfikatory dopasowanych odcinków, czas i statystyki. Przerwy sygnału i niejednoznaczne dopasowania mogą obniżyć wynik. Odkryty dystans jest liczony raz dla obu kierunków przejścia.
+## Build and test
 
-W ustawieniach można wyeksportować i wczytać kopię JSON. Plik zawiera historię i ustawienia bez surowych współrzędnych GPS. Same odcinki umożliwiają odtworzenie części trasy. Przechowuj kopię w zaufanym miejscu. Import sprawdza sumę kontrolną i nie duplikuje tych samych spacerów.
-
-## Uruchomienie
-
-Użyte wersje to Flutter 3.50.3 z Dartem 3.14.3, JDK 21 i Android SDK 36. Skrypt pobiera przypięte zależności, generuje pliki lokalizacji i bazy Drift, sprawdza formatowanie, uruchamia analizę oraz testy.
+The project uses Flutter 3.50.3, Dart 3.14.3, JDK 21 and Android SDK 36. Run the following commands from the repository root with an Android device or emulator connected.
 
 ```bash
 bash tool/check.sh
 flutter run
 ```
 
-Lokalne APK można zbudować poleceniem `flutter build apk --release --no-pub`. Bez skonfigurowanego klucza wydawcy kompilacja korzysta z klucza testowego Androida. Nie ma jeszcze publicznego wydania. Próby terenowe i aktualizacja z zachowaniem danych pozostają do sprawdzenia na telefonie.
+The check script installs locked dependencies, generates localisation and Drift files, checks formatting, runs static analysis and executes the Flutter tests.
 
-[Stan i testy](docs/STATUS.md) · [Plan](docs/PLAN.md) · [Założenia techniczne](docs/REALIZACJA.md) · [Budowa i podpis](docs/WARSZTAT.md) · [Licencja fontu Manrope](assets/fonts/OFL.txt)
+To build an APK after the checks, run `flutter build apk --release --no-pub`. The output is `build/app/outputs/flutter-apk/app-release.apk`. Without a configured release key, the build uses the Android debug key. Field testing and an upgrade that preserves existing walk history still need verification on a physical phone.
+
+## Licences and project notes
+
+- [Application licence (GPL v3)](LICENSE) · [Manrope font licence](assets/fonts/OFL.txt)
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [derived databases, sources and coverage](assets/cities/README.md) for each map.
+- Project notes in Polish include [test results](docs/STATUS.md), the [roadmap](docs/PLAN.md), [technical design](docs/REALIZACJA.md) and [build and signing instructions](docs/WARSZTAT.md).

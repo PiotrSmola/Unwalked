@@ -1,6 +1,10 @@
-# Unwalked · 0.1.0-beta.4+5
+# Unwalked · 0.1.0-beta.5+6
 
 Android 7.0+ · lokalna wersja testowa
+
+## Język interfejsu
+
+W **Ustawienia → Język** można wybrać **Polski**, **English** lub **Systemowy**. Aplikacja zapamiętuje wybór. Domyślnie korzysta z języka urządzenia, a przy braku obsługiwanego języka wyświetla interfejs po angielsku. Opisy wszystkich 18 odznak regionalnych są dostępne w obu językach. Nazwy miast i ulic zachowują lokalną pisownię.
 
 ## Mapy i planowanie
 
@@ -16,7 +20,8 @@ Android 7.0+ · lokalna wersja testowa
 
 ## Weryfikacja
 
-- `bash tool/check.sh` zakończył się pomyślnie. Analiza bez uwag, 43 testy Fluttera. Generator Drift ostrzega o starszej wersji pakietu analyzer. Przeszły też trzy testy konwertera OSM. Sprawdzono sumy kontrolne, planowanie pętli i domykanie okolicy we wszystkich 18 miastach.
+- `bash tool/check.sh` zakończył się pomyślnie. Analiza bez uwag, 45 testów Fluttera. Generator Drift ostrzega o starszej wersji pakietu analyzer. Przeszły też trzy testy konwertera OSM. Sprawdzono sumy kontrolne, planowanie pętli i domykanie okolicy we wszystkich 18 miastach.
+- Obie wersje językowe zawierają 216 komunikatów. Testy sprawdzają zgodność kluczy, opisy odznak oraz zmianę języka. Ręcznie sprawdzono przełączenie z polskiego na angielski, zachowanie wyboru po ponownym uruchomieniu, powrót do polskiego i wybór języka systemowego.
 - Ręcznie sprawdzono interfejs Fluttera w Chromium z testową bazą SQLite. Próby objęły domykanie mapy treningowej do 100%, wybór miast, podgląd odznak, przypinanie, przejście z odznaki na mapę miasta, oś czasu, heatmapę i wykresy na przykładowej historii 27 spacerów. Sprawdzono szerokości 320 i 393 pikseli oraz obrót do 800 × 390. Testy widżetów obejmują powiększenie tekstu do 200% w PL i EN.
 - Na symulowanym sygnale GPS w Rzeszowie sprawdzono kadrowanie mapy, zmianę trasy, pauzę, wznowienie, przeliczenie oraz wyłączenie powrotu. Kanał komunikacji z Androidem sprawdzono w teście z symulowanymi odpowiedziami.
 
